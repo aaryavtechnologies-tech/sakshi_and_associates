@@ -2147,6 +2147,43 @@ select {
   opacity: 0.42;
 }
 
+/* Services Hero Right-Side Architectural Fade */
+.page-hero--services {
+  background-color: #1E242B;
+}
+
+.page-hero--services .page-hero-bg {
+  background-position: right center;
+  opacity: 0.78;
+  filter: contrast(1.12) brightness(0.84);
+}
+
+.page-hero--services .page-hero-overlay {
+  background: linear-gradient(90deg, #1E242B 45%, rgba(30, 36, 43, 0.4) 100%);
+}
+
+/* Sticky-header safe anchor offsets */
+.discipline-section {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.section-anchor-alias {
+  position: relative;
+  top: calc(-1 * var(--header-height) - 1.5rem);
+  display: block;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.service-cta-row {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
 .page-hero-content {
   position: relative;
   z-index: 10;
@@ -2369,22 +2406,28 @@ select {
 }
 
 .service-anchor-pill {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.10);
   color: #FFFFFF;
-  padding: 0.5rem 0.95rem;
+  padding: 0.55rem 1rem;
   border-radius: var(--btn-radius);
   font-size: 0.8125rem;
   font-family: var(--font-mono);
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .service-anchor-pill:hover {
-  background-color: var(--color-champagne-gold);
+  background-color: rgba(208, 163, 108, 0.18);
   border-color: var(--color-champagne-gold);
-  color: #222629;
+  color: #FFFFFF;
   transform: translateY(-2px);
+}
+
+.service-anchor-pill:focus-visible {
+  outline: 2px solid var(--color-champagne-gold);
+  outline-offset: 3px;
+  border-color: var(--color-champagne-gold);
 }
 
 /* Full-Width Photographic Banner */
@@ -2414,6 +2457,15 @@ select {
   inset: 0;
   background: linear-gradient(135deg, rgba(23, 43, 58, 0.86) 0%, rgba(34, 38, 41, 0.82) 55%, rgba(23, 43, 58, 0.78) 100%);
   z-index: 1;
+}
+
+/* Mid-page architectural blueprint banner depth & right reveal */
+.fullwidth-cinematic-banner--blueprint {
+  background-position: right center;
+}
+
+.fullwidth-cinematic-banner--blueprint .banner-overlay {
+  background: linear-gradient(90deg, rgba(23, 43, 58, 0.94) 0%, rgba(23, 43, 58, 0.78) 48%, rgba(23, 43, 58, 0.34) 100%);
 }
 
 .banner-content {
@@ -2593,8 +2645,44 @@ select {
 .workflow-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.75rem;
+  gap: 2rem;
   margin-top: 2.5rem;
+  position: relative;
+}
+
+@media (min-width: 1025px) {
+  .workflow-grid::before {
+    content: '';
+    position: absolute;
+    top: 2.65rem;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(208, 163, 108, 0.55) 12%, rgba(208, 163, 108, 0.55) 88%, transparent);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .workflow-card:not(:last-child)::after {
+    content: '\2192';
+    position: absolute;
+    top: 1.85rem;
+    right: -1.42rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--color-off-white);
+    border: 1px solid rgba(208, 163, 108, 0.55);
+    color: var(--color-champagne-dark);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+  }
 }
 
 .workflow-card {
@@ -2603,15 +2691,34 @@ select {
   border-radius: 4px;
   padding: 2rem 1.75rem;
   position: relative;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
 }
 
+.workflow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-champagne-gold);
+  border-radius: 4px 4px 0 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .workflow-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: var(--color-champagne-gold);
-  box-shadow: 0 12px 28px rgba(23, 43, 58, 0.08);
+  box-shadow: 0 10px 24px rgba(23, 43, 58, 0.08);
+}
+
+.workflow-card:hover::before {
+  transform: scaleX(1);
 }
 
 .workflow-num {
@@ -3263,6 +3370,24 @@ select {
   .gallery-grid,
   .form-row-2col {
     grid-template-columns: 1fr;
+  }
+
+  .service-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-hero--services .page-hero-bg {
+    background-position: center;
+    opacity: 0.45;
+  }
+
+  .page-hero--services .page-hero-overlay {
+    background: linear-gradient(180deg, rgba(30, 36, 43, 0.88) 0%, rgba(30, 36, 43, 0.94) 100%);
+  }
+
+  .fullwidth-cinematic-banner--blueprint .banner-overlay {
+    background: linear-gradient(180deg, rgba(23, 43, 58, 0.88) 0%, rgba(23, 43, 58, 0.92) 100%);
   }
 
   .gallery-item {
