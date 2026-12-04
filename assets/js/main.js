@@ -463,8 +463,21 @@ function initCapabilityExplorer() {
  */
 function initGalleryFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryItems = document.querySelectorAll('.gallery-item');
-  if (!filterBtns.length || !galleryItems.length) return;
+  const galleryItems = document.querySelectorAll('#galleryGrid .gallery-item, .gallery-item');
+  const gridItems = document.querySelectorAll('.gallery-item');
+  if (!filterBtns.length || !gridItems.length) return;
+
+  // Dynamically populate item count labels so filter badges always stay accurate
+  filterBtns.forEach(btn => {
+    const filter = btn.getAttribute('data-filter');
+    const baseLabel = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+    let count = 0;
+    gridItems.forEach(item => {
+      const cats = (item.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+      if (filter === 'all' || cats.includes(filter)) count += 1;
+    });
+    btn.textContent = `${baseLabel} (${count})`;
+  });
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -472,7 +485,7 @@ function initGalleryFilters() {
       btn.classList.add('active');
       const filter = btn.getAttribute('data-filter');
 
-      galleryItems.forEach(item => {
+      gridItems.forEach(item => {
         const cats = item.getAttribute('data-category') || '';
         const matches = filter === 'all' || cats.split(/\s+/).includes(filter);
         item.style.display = matches ? 'block' : 'none';
@@ -528,11 +541,17 @@ function initLightbox() {
 
   allItems.forEach((item) => {
     item.style.cursor = 'pointer';
-    item.addEventListener('click', (e) => {
+    const openFromItem = (e) => {
       e.preventDefault();
       refreshVisibleItems();
       const idx = visibleItems.indexOf(item);
       showAtIndex(idx >= 0 ? idx : 0);
+    };
+    item.addEventListener('click', openFromItem);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        openFromItem(e);
+      }
     });
   });
 
