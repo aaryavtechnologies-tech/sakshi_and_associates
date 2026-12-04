@@ -305,6 +305,7 @@ function initScrollAnimations() {
     '.services-stack .service-stack-card',
     '.products-grid .product-card',
     '.leadership-grid .product-card',
+    '.leadership-grid .leader-card',
     '.pillars-grid .pillar-card',
     '.workflow-grid .workflow-card',
     '.gallery-grid .gallery-item',
@@ -345,26 +346,41 @@ function initScrollAnimations() {
   const targets = document.querySelectorAll('.reveal-pending');
   if (!targets.length) return;
 
+  const revealIfVisible = () => {
+    const triggerBottom = window.innerHeight * 0.98;
+    targets.forEach(el => {
+      if (!el.classList.contains('is-revealed')) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerBottom) {
+          el.classList.add('is-revealed');
+        }
+      }
+    });
+  };
+
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.98) {
           entry.target.classList.add('is-revealed');
           obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
   );
 
   targets.forEach(el => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
+    if (rect.top <= window.innerHeight * 0.98) {
       el.classList.add('is-revealed');
     } else {
       observer.observe(el);
     }
   });
+
+  window.addEventListener('scroll', revealIfVisible, { passive: true });
+  window.addEventListener('resize', revealIfVisible, { passive: true });
 }
 
 /**
