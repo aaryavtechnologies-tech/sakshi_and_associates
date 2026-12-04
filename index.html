@@ -241,40 +241,46 @@
        2. CINEMATIC HERO (WITH PRECISE FOCAL CROPPING)
        ========================================================================= -->
   <section class="hero-section" aria-label="Hero Section">
-    <!-- Visual Media Container with Specific Responsive Focal Alignments -->
+    <!-- Visual Media Container with Authentic Industrial Photography & Blueprint Grid Detail -->
     <div class="hero-media-wrapper">
-      <!-- Slide 1: Engineer and Blueprint focal positioning ensures faces are fully visible -->
-      <div class="hero-slide hero-slide-1 active" role="img" aria-label="On-site Civil Construction Inspection"></div>
-      <!-- Slide 2: Panoramic Infrastructure Project -->
-      <div class="hero-slide hero-slide-2" role="img" aria-label="Industrial Construction and Infrastructure"></div>
-      <!-- Slide 3: Civil Foundations & Framework -->
-      <div class="hero-slide hero-slide-3" role="img" aria-label="Reinforced Concrete Structure"></div>
+      <div class="hero-slide hero-slide-1 active" role="img" aria-label="Industrial Factory Shed Steel Trusses and Site Execution"></div>
+      <div class="hero-slide hero-slide-2" role="img" aria-label="Reinforced Concrete Slab and Structural Rebar Work"></div>
+      <div class="hero-slide hero-slide-3" role="img" aria-label="Heavy Industrial RCC Superstructure and Factory Floor"></div>
       <div class="hero-overlay"></div>
+      <div class="hero-blueprint-grid" aria-hidden="true"></div>
     </div>
 
     <div class="container">
       <div class="hero-content">
-        <!-- Confident Headlines -->
+        <div class="hero-badge-row">
+          <span class="hero-pill">FROM GROUND TO GLORY</span>
+        </div>
+
         <h1 class="hero-title">
-          FROM GROUND <br>TO <span class="highlight">GLORY.</span>
+          Engineering Progress. <span class="highlight">Building Possibilities.</span>
         </h1>
-        <h2 class="hero-lead-headline">
-          Engineering Progress. Building Possibilities.
-        </h2>
         <p class="hero-desc">
-          Sakshi &amp; Associates delivers civil engineering, industrial construction and infrastructure solutions.
+          Sakshi &amp; Associates delivers turnkey civil engineering, industrial construction, and infrastructure execution across Silvassa and Western India.
         </p>
 
         <!-- CTAs -->
         <div class="hero-cta-group">
           <a href="services.html" class="btn btn-champagne">
-            <span>Explore Our Capabilities</span>
-            <svg class="btn-icon" viewBox="0 0 24 24">
+            <span>Explore Our Services</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
           </a>
           <a href="contact.html" class="btn btn-outline-white">Discuss Your Project</a>
+          <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20would%20like%20to%20discuss%20a%20construction%20requirement."
+            target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+            </svg>
+            <span>WhatsApp Enquiry</span>
+          </a>
         </div>
       </div>
     </div>
@@ -308,7 +314,7 @@
             5.0 <span class="trust-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           </div>
           <div class="editorial-stat-title">5.0 Google Rating &middot; 26 Reviews</div>
-          <div class="editorial-stat-desc">Verified client satisfaction &amp; feedback</div>
+          <div class="editorial-stat-desc">Public rating summary on Google</div>
         </div>
 
         <!-- Item 3: Heritage Synergy -->
@@ -394,17 +400,16 @@
   </section>
 
   <!-- =========================================================================
-       5. SERVICES SHOWCASE (ARCHITECTURAL ASYMMETRICAL LAYOUT)
+       5. SERVICES SHOWCASE — INTERACTIVE CAPABILITY SWITCHER
        ========================================================================= -->
-  <section class="section-spacing bg-off-white" id="services" aria-label="Our Services">
+  <section class="section-spacing bg-off-white" id="services" aria-label="Our Expertise Capability Switcher">
     <div class="container">
       <div class="services-header-row">
         <div>
           <span class="eyebrow">Our Expertise</span>
           <h2 class="section-title">Engineering Solutions Across Every Scale.</h2>
           <p class="section-subtitle">
-            From precision heavy industrial sheds to site utility networks and turnkey project management, we deliver
-            resilient civil infrastructure engineered for operational longevity.
+            Select a core discipline below to inspect our turnkey civil construction, site infrastructure, residential, and consultancy scope.
           </p>
         </div>
         <div>
@@ -412,117 +417,72 @@
         </div>
       </div>
 
-      <div class="services-editorial-grid">
-        <!-- Left: Featured Flagship Discipline (Industrial Construction) -->
-        <article class="service-featured-card">
-          <div class="service-featured-media">
-            <img src="assets/images/construction/industrial-shed.webp"
-              alt="Turnkey Industrial Construction and PEB Sheds" loading="lazy">
-            <span class="service-featured-tag">Flagship Capability</span>
+      <div class="capability-switcher-grid" id="expertiseSwitcher">
+        <!-- Left: Four Selectable Disciplines -->
+        <div class="capability-nav-list" role="tablist" aria-label="Engineering Disciplines">
+          <button type="button" class="capability-nav-btn active" role="tab" aria-selected="true"
+            aria-controls="capabilityStage" data-capability="0">
+            <span class="capability-nav-num">01</span>
+            <span>
+              <span class="capability-nav-title">Industrial Construction</span>
+              <span class="capability-nav-sub">Manufacturing plants, factory sheds, PEB foundations &amp; heavy machinery beds.</span>
+            </span>
+          </button>
+
+          <button type="button" class="capability-nav-btn" role="tab" aria-selected="false"
+            aria-controls="capabilityStage" data-capability="1">
+            <span class="capability-nav-num">02</span>
+            <span>
+              <span class="capability-nav-title">Infrastructure Development</span>
+              <span class="capability-nav-sub">Site grading, internal industrial roads, storm-water drainage &amp; culverts.</span>
+            </span>
+          </button>
+
+          <button type="button" class="capability-nav-btn" role="tab" aria-selected="false"
+            aria-controls="capabilityStage" data-capability="2">
+            <span class="capability-nav-num">03</span>
+            <span>
+              <span class="capability-nav-title">Residential Projects</span>
+              <span class="capability-nav-sub">RCC frame structures, bungalows, multi-unit apartments &amp; waterproofing.</span>
+            </span>
+          </button>
+
+          <button type="button" class="capability-nav-btn" role="tab" aria-selected="false"
+            aria-controls="capabilityStage" data-capability="3">
+            <span class="capability-nav-num">04</span>
+            <span>
+              <span class="capability-nav-title">Project Management &amp; Consultancy</span>
+              <span class="capability-nav-sub">Engineering planning, BOQ estimation, vendor coordination &amp; on-site supervision.</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Right: Dynamic Visual Panel -->
+        <div class="capability-stage" id="capabilityStage" role="tabpanel" aria-live="polite">
+          <div class="capability-stage-media">
+            <img id="capabilityStageImg" src="assets/images/construction/site-work-4.jpeg"
+              alt="Industrial factory shed structural steel rafters and construction site" loading="lazy">
+            <span class="capability-stage-tag" id="capabilityStageTag">01 / Industrial Construction</span>
           </div>
-          <div class="service-featured-body">
-            <h3 class="service-featured-title">Industrial Construction</h3>
-            <p class="service-featured-desc">
-              Turnkey civil construction for manufacturing facilities, factory sheds, PEB foundations, heavy machinery
-              beds and industrial utility structures engineered for maximum dynamic load absorption and regulatory
-              compliance.
+          <div class="capability-stage-body">
+            <h3 class="capability-stage-title" id="capabilityStageTitle">Industrial Construction</h3>
+            <p class="capability-stage-desc" id="capabilityStageDesc">
+              Turnkey civil construction for manufacturing facilities, factory sheds, PEB foundations, heavy machinery beds and industrial utility structures.
             </p>
-            <div class="service-featured-list">
-              <div class="service-featured-item">
-                <svg viewBox="0 0 24 24">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                </svg>
-                <span><strong>High-Bay Factory Sheds:</strong> Anchor bolt casting and reinforced framing.</span>
-              </div>
-              <div class="service-featured-item">
-                <svg viewBox="0 0 24 24">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                </svg>
-                <span><strong>Heavy Machine Foundations:</strong> High-density inertia beds isolating vibration.</span>
-              </div>
-              <div class="service-featured-item">
-                <svg viewBox="0 0 24 24">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                </svg>
-                <span><strong>Industrial Utility Works:</strong> Sumps, compressor rooms &amp; security barriers.</span>
-              </div>
+            <div class="capability-stage-note" id="capabilityStageNote">
+              Scope covers industrial sheds, machine foundations, and on-site civil utilities.
             </div>
-            <div>
-              <a href="services.html#industrial" class="btn btn-primary" style="width: auto;">
-                <span>Explore Industrial Construction</span>
-                <svg class="btn-icon" viewBox="0 0 24 24">
+            <div class="capability-stage-actions">
+              <a href="services.html#industrial" class="btn btn-primary" id="capabilityStageLink">
+                <span>Explore This Service</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" />
                 </svg>
               </a>
+              <a href="contact.html" class="btn btn-secondary">Request a Quote</a>
             </div>
           </div>
-        </article>
-
-        <!-- Right: Staggered Architectural Stack -->
-        <div class="services-stack">
-          <!-- Stack Item 1: Infrastructure Development -->
-          <a href="services.html#infrastructure" class="service-stack-card">
-            <div class="service-stack-thumb">
-              <img src="assets/images/construction/road-grading.webp" alt="Infrastructure Development & Site Grading"
-                loading="lazy">
-            </div>
-            <div class="service-stack-content">
-              <span class="service-stack-cat">Civil Infrastructure</span>
-              <h4 class="service-stack-title">Infrastructure Development</h4>
-              <p class="service-stack-desc">Site grading, internal industrial roads, storm-water drainage networks,
-                culverts and civil site development.</p>
-              <span class="service-stack-action">
-                <span>View Details</span>
-                <svg width="14" height="14" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </span>
-            </div>
-          </a>
-
-          <!-- Stack Item 2: Residential Projects -->
-          <a href="services.html#residential" class="service-stack-card">
-            <div class="service-stack-thumb">
-              <img src="assets/images/construction/residential-complex.webp" alt="Residential RCC Frame Structures"
-                loading="lazy">
-            </div>
-            <div class="service-stack-content">
-              <span class="service-stack-cat">Structural Residential</span>
-              <h4 class="service-stack-title">Residential Projects</h4>
-              <p class="service-stack-desc">RCC frame structures, bungalows, multi-unit residential apartments,
-                waterproofing and structural retrofitting.</p>
-              <span class="service-stack-action">
-                <span>View Details</span>
-                <svg width="14" height="14" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </span>
-            </div>
-          </a>
-
-          <!-- Stack Item 3: Project Management & Consultancy -->
-          <a href="services.html#consultancy" class="service-stack-card">
-            <div class="service-stack-thumb">
-              <img src="assets/images/construction/site-work-2.jpeg" alt="Project Management & Civil Consultancy"
-                loading="lazy">
-            </div>
-            <div class="service-stack-content">
-              <span class="service-stack-cat">Engineering Advisory</span>
-              <h4 class="service-stack-title">Project Management &amp; Consultancy</h4>
-              <p class="service-stack-desc">Engineering planning, BOQ estimation, vendor coordination, quality assurance
-                and on-site supervision.</p>
-              <span class="service-stack-action">
-                <span>View Details</span>
-                <svg width="14" height="14" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </span>
-            </div>
-          </a>
         </div>
       </div>
     </div>
@@ -537,8 +497,7 @@
         <span class="eyebrow" style="justify-content: center;">Industrial Material Supply</span>
         <h2 class="section-title">Materials That Support Progress.</h2>
         <p class="section-subtitle" style="margin: 0 auto;">
-          Supplying heavy-duty industrial materials directly to manufacturing facilities, logistics hubs, and industrial
-          warehouses across Western India.
+          Supplying industrial packaging and site materials directly to manufacturing facilities and warehouses.
         </p>
       </div>
 
@@ -552,20 +511,29 @@
           <div class="product-body">
             <h3 class="product-title">Industrial Wooden Pallets</h3>
             <p class="product-desc">
-              Robust wooden pallets designed for heavy warehousing, export shipments, forklift handling, and secure
-              factory floor material movement.
+              Durable wooden pallets designed for factory storage, warehouse movement, and industrial forklift handling.
             </p>
+            <div class="product-highlights">
+              <div class="product-highlight-row">
+                <span class="product-highlight-dot" aria-hidden="true"></span>
+                <span>Heavy Duty &middot; Bulk Supply</span>
+              </div>
+              <div class="product-highlight-row">
+                <span class="product-highlight-dot" aria-hidden="true"></span>
+                <span>2-Way &amp; 4-Way Forklift Configurations</span>
+              </div>
+            </div>
             <div class="product-pricing-strip">
               <span class="price-status">Pricing</span>
               <span class="price-pill">Price on Request</span>
             </div>
-            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates,%20I%20would%20like%20to%20request%20a%20quote%20for%20Industrial%20Wooden%20Pallets."
+            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20would%20like%20to%20enquire%20about%20Industrial%20Wooden%20Pallets.%20Please%20share%20product%20details%20and%20a%20quotation."
               target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
               </svg>
-              <span>WhatsApp Quote</span>
+              <span>WhatsApp Enquiry</span>
             </a>
           </div>
         </article>
@@ -574,25 +542,34 @@
         <article class="product-card">
           <div class="product-media">
             <img src="assets/images/products/pvc-sheets.jpg" alt="Industrial PVC Sheets" loading="lazy">
-            <span class="product-badge">Industrial Grade</span>
+            <span class="product-badge">Bulk Supply</span>
           </div>
           <div class="product-body">
             <h3 class="product-title">Industrial PVC Sheets</h3>
             <p class="product-desc">
-              Resilient industrial PVC sheets suitable for cladding, weatherproofing, protective linings, partition
-              curtains, and chemical-resistant applications.
+              Industrial PVC plain sheets supplied for factory floor protection, moisture lining, and interior partitions.
             </p>
+            <div class="product-highlights">
+              <div class="product-highlight-row">
+                <span class="product-highlight-dot" aria-hidden="true"></span>
+                <span>Bulk Supply</span>
+              </div>
+              <div class="product-highlight-row">
+                <span class="product-highlight-dot" aria-hidden="true"></span>
+                <span>Site Cladding &amp; Moisture Lining Support</span>
+              </div>
+            </div>
             <div class="product-pricing-strip">
               <span class="price-status">Pricing</span>
               <span class="price-pill">Price on Request</span>
             </div>
-            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates,%20I%20would%20like%20to%20request%20a%20quote%20for%20Industrial%20PVC%20Sheets."
+            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20would%20like%20to%20enquire%20about%20Industrial%20PVC%20Sheets.%20Please%20share%20product%20details%20and%20a%20quotation."
               target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
               </svg>
-              <span>WhatsApp Quote</span>
+              <span>WhatsApp Enquiry</span>
             </a>
           </div>
         </article>
@@ -601,25 +578,34 @@
         <article class="product-card">
           <div class="product-media">
             <img src="assets/images/products/wooden-top-sheets.jpg" alt="Industrial Wooden Top Sheets" loading="lazy">
-            <span class="product-badge">Packaging Grade</span>
+            <span class="product-badge">Custom Sizes Available</span>
           </div>
           <div class="product-body">
             <h3 class="product-title">Industrial Wooden Top Sheets</h3>
             <p class="product-desc">
-              Durable protective wooden top sheets fabricated for pallet top load distribution, strapping protection,
-              and safe transit of manufactured goods.
+              Protective wooden top sheets fabricated for pallet load distribution and cargo strapping protection.
             </p>
+            <div class="product-highlights">
+              <div class="product-highlight-row">
+                <span class="product-highlight-dot" aria-hidden="true"></span>
+                <span>Custom Sizes Available &middot; Bulk Supply</span>
+              </div>
+              <div class="product-highlight-row">
+                <span class="product-highlight-dot" aria-hidden="true"></span>
+                <span>Pallet Stacking &amp; Transit Support</span>
+              </div>
+            </div>
             <div class="product-pricing-strip">
               <span class="price-status">Pricing</span>
               <span class="price-pill">Price on Request</span>
             </div>
-            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates,%20I%20would%20like%20to%20request%20a%20quote%20for%20Industrial%20Wooden%20Top%20Sheets."
+            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20would%20like%20to%20enquire%20about%20Industrial%20Wooden%20Top%20Sheets.%20Please%20share%20product%20details%20and%20a%20quotation."
               target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
               </svg>
-              <span>WhatsApp Quote</span>
+              <span>WhatsApp Enquiry</span>
             </a>
           </div>
         </article>
@@ -628,179 +614,353 @@
   </section>
 
   <!-- =========================================================================
-       7. BEYOND THE BLUEPRINT — OFFICIAL INSTAGRAM REELS
+       6B. MACHINERY & EQUIPMENT CAPABILITY STRIP
        ========================================================================= -->
-  <section class="section-spacing reels-section" id="reels" aria-label="Beyond the Blueprint Instagram Reels Showcase">
+  <section class="section-spacing bg-off-white" aria-label="Machinery and Equipment Capabilities">
     <div class="container">
-      <div class="reels-header-row">
-        <div>
+      <div class="section-header-flex">
+        <div class="section-header-left">
+          <span class="eyebrow">Field Resources</span>
+          <h2 class="section-title">Machinery &amp; Equipment Capabilities</h2>
+        </div>
+        <p class="section-subtitle">
+          Machinery and equipment capabilities, subject to project requirements and availability.
+        </p>
+      </div>
+
+      <div class="machinery-strip-grid">
+        <div class="machinery-card">
+          <div class="machinery-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="17" r="2.5" />
+              <circle cx="17" cy="17" r="2.5" />
+              <path d="M5 17H3v-5l3-4h6l4 4v5h-1.5" />
+              <path d="M12 8l3-3 4 4-3 3" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="machinery-card-title">RM 800 Concrete Mixers</h3>
+            <p class="machinery-card-desc">
+              On-site concrete mixing support for factory floors, RCC footings, and continuous slab pours.
+            </p>
+          </div>
+        </div>
+
+        <div class="machinery-card">
+          <div class="machinery-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18h14" />
+              <rect x="4" y="13" width="8" height="4" rx="1" />
+              <path d="M12 14l4-7 4 3-2 4" />
+              <circle cx="6" cy="18" r="1.5" />
+              <circle cx="12" cy="18" r="1.5" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="machinery-card-title">JCBs &amp; Earthmovers</h3>
+            <p class="machinery-card-desc">
+              Bulk site excavation, foundation trenching, backfilling, and industrial plot leveling operations.
+            </p>
+          </div>
+        </div>
+
+        <div class="machinery-card">
+          <div class="machinery-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 21V4l14 4" />
+              <path d="M4 21h4" />
+              <path d="M18 7.5V14" />
+              <path d="M16 14h4v3h-4z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="machinery-card-title">Cranes &amp; Lifting Support</h3>
+            <p class="machinery-card-desc">
+              Heavy structural material placement and steel truss erection assistance during shed construction.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="machinery-disclaimer">
+        Note: Deployment depends on project scope, site conditions, and real-time equipment availability.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. BEYOND THE BLUEPRINT — 3-COLUMN INSTAGRAM REEL PREVIEWS
+       ========================================================================= -->
+  <section class="section-spacing bg-white" id="reels" aria-label="Beyond the Blueprint Instagram Previews">
+    <div class="container">
+      <div class="section-header-flex">
+        <div class="section-header-left">
           <span class="eyebrow">Beyond the Blueprint</span>
           <h2 class="section-title">A Closer Look at Our Work.</h2>
           <p class="section-subtitle">
-            Watch official Instagram Reels from our active civil engineering, factory shed, and infrastructure sites.
+            Select a site progress highlight below to view the original Reel directly on our official Instagram channel.
           </p>
         </div>
-
-        <div class="reels-controls-group">
-          <div class="carousel-nav-arrows">
-            <button class="carousel-arrow prev" type="button" aria-label="Previous reel">
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </button>
-            <button class="carousel-arrow next" type="button" aria-label="Next reel">
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </button>
-          </div>
-
+        <div>
           <a href="https://www.instagram.com/sakshi_and_associates/" target="_blank" rel="noopener noreferrer"
-            class="btn btn-instagram">
+            class="btn btn-primary">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
             </svg>
-            <span>View on Instagram</span>
+            <span>Follow @sakshi_and_associates</span>
           </a>
         </div>
       </div>
 
-      <!-- Official Instagram Reels Track (9:16 Responsive Horizontal Carousel) -->
-      <div class="reels-track" tabindex="0" role="region" aria-label="Sakshi &amp; Associates Instagram Reels">
-        <div class="reel-embed-card">
-          <iframe class="reel-embed-iframe"
-            src="https://www.instagram.com/reel/DRjhpqYivoV/embed/"
-            title="Sakshi &amp; Associates Instagram Reel 1"
-            loading="lazy"
-            allowfullscreen
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="blueprint-reels-grid">
+        <!-- Preview 1 -> Official Reel DRjhpqYivoV -->
+        <a href="https://www.instagram.com/reel/DRjhpqYivoV/" target="_blank" rel="noopener noreferrer"
+          class="blueprint-reel-card" aria-label="Watch Site Progress Reel 1 on Instagram">
+          <div class="blueprint-reel-thumb">
+            <img src="assets/images/construction/site-work-4.jpeg"
+              alt="Industrial factory shed steel rafters and site progress" loading="lazy">
+            <div class="blueprint-reel-overlay">
+              <span class="blueprint-play-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="blueprint-reel-body">
+            <span class="blueprint-reel-tag">Site Activity Reel &middot; Opens on Instagram</span>
+            <h3 class="blueprint-reel-title">Industrial Shed &amp; Frame Erection</h3>
+            <span class="blueprint-reel-link-row">Watch Reel on Instagram &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Preview 2 -> Official Reel DQJWxHeCkBL -->
+        <a href="https://www.instagram.com/reel/DQJWxHeCkBL/" target="_blank" rel="noopener noreferrer"
+          class="blueprint-reel-card" aria-label="Watch Site Progress Reel 2 on Instagram">
+          <div class="blueprint-reel-thumb">
+            <img src="assets/images/construction/site-work-1.jpeg"
+              alt="On-site concrete mixing operations and civil team" loading="lazy">
+            <div class="blueprint-reel-overlay">
+              <span class="blueprint-play-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="blueprint-reel-body">
+            <span class="blueprint-reel-tag">Site Activity Reel &middot; Opens on Instagram</span>
+            <h3 class="blueprint-reel-title">Field Operations &amp; Concrete Execution</h3>
+            <span class="blueprint-reel-link-row">Watch Reel on Instagram &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Preview 3 -> Official Reel DN0wRBgXsCK -->
+        <a href="https://www.instagram.com/reel/DN0wRBgXsCK/" target="_blank" rel="noopener noreferrer"
+          class="blueprint-reel-card" aria-label="Watch Site Progress Reel 3 on Instagram">
+          <div class="blueprint-reel-thumb">
+            <img src="assets/images/hero/hero-industrial-banner.jpg"
+              alt="Structural steel cutting and concrete slab reinforcement work" loading="lazy">
+            <div class="blueprint-reel-overlay">
+              <span class="blueprint-play-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="blueprint-reel-body">
+            <span class="blueprint-reel-tag">Site Activity Reel &middot; Opens on Instagram</span>
+            <h3 class="blueprint-reel-title">Structural Steel &amp; Slab Reinforcement</h3>
+            <span class="blueprint-reel-link-row">Watch Reel on Instagram &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. OUR ENGINEERING ETHOS — INTERACTIVE 5-STAGE PROJECT EXECUTION TIMELINE
+       ========================================================================= -->
+  <section class="section-spacing bg-off-white" aria-label="Our Engineering Ethos Execution Timeline">
+    <div class="container">
+      <div style="text-align: center; max-width: 760px; margin: 0 auto;">
+        <span class="eyebrow" style="justify-content: center;">Our Engineering Ethos</span>
+        <h2 class="section-title">Built on Trust. Driven by Engineering.</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">
+          Select any stage below to review an overview of how Sakshi &amp; Associates structures site planning, execution, and project handover.
+        </p>
+      </div>
+
+      <div class="ethos-timeline-wrapper" id="ethosTimeline">
+        <div class="ethos-track-shell">
+          <div class="ethos-track-line" aria-hidden="true">
+            <div class="ethos-progress-fill" id="ethosProgressFill"></div>
+          </div>
+
+          <div class="ethos-steps-nav" role="tablist" aria-label="Project Execution Stages">
+            <button type="button" class="ethos-step-btn active" role="tab" aria-selected="true"
+              aria-controls="ethosDetailPanel" data-stage="0">
+              <span class="ethos-step-marker">01</span>
+              <span class="ethos-step-label">Site Survey &amp; BOQ</span>
+            </button>
+
+            <button type="button" class="ethos-step-btn" role="tab" aria-selected="false"
+              aria-controls="ethosDetailPanel" data-stage="1">
+              <span class="ethos-step-marker">02</span>
+              <span class="ethos-step-label">Foundation &amp; Excavation</span>
+            </button>
+
+            <button type="button" class="ethos-step-btn" role="tab" aria-selected="false"
+              aria-controls="ethosDetailPanel" data-stage="2">
+              <span class="ethos-step-marker">03</span>
+              <span class="ethos-step-label">Structural Execution</span>
+            </button>
+
+            <button type="button" class="ethos-step-btn" role="tab" aria-selected="false"
+              aria-controls="ethosDetailPanel" data-stage="3">
+              <span class="ethos-step-marker">04</span>
+              <span class="ethos-step-label">Quality Testing</span>
+            </button>
+
+            <button type="button" class="ethos-step-btn" role="tab" aria-selected="false"
+              aria-controls="ethosDetailPanel" data-stage="4">
+              <span class="ethos-step-marker">05</span>
+              <span class="ethos-step-label">Project Handover</span>
+            </button>
+          </div>
         </div>
 
-        <div class="reel-embed-card">
-          <iframe class="reel-embed-iframe"
-            src="https://www.instagram.com/reel/DQJWxHeCkBL/embed/"
-            title="Sakshi &amp; Associates Instagram Reel 2"
-            loading="lazy"
-            allowfullscreen
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-
-        <div class="reel-embed-card">
-          <iframe class="reel-embed-iframe"
-            src="https://www.instagram.com/reel/DN0wRBgXsCK/embed/"
-            title="Sakshi &amp; Associates Instagram Reel 3"
-            loading="lazy"
-            allowfullscreen
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-
-        <div class="reel-embed-card">
-          <iframe class="reel-embed-iframe"
-            src="https://www.instagram.com/reel/DMidGGjKOe3/embed/"
-            title="Sakshi &amp; Associates Instagram Reel 4"
-            loading="lazy"
-            allowfullscreen
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-
-        <div class="reel-embed-card">
-          <iframe class="reel-embed-iframe"
-            src="https://www.instagram.com/reel/DL7nO0nq_wF/embed/"
-            title="Sakshi &amp; Associates Instagram Reel 5"
-            loading="lazy"
-            allowfullscreen
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-
-        <div class="reel-embed-card">
-          <iframe class="reel-embed-iframe"
-            src="https://www.instagram.com/reel/DLDGssAKt8l/embed/"
-            title="Sakshi &amp; Associates Instagram Reel 6"
-            loading="lazy"
-            allowfullscreen
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-
-        <div class="reel-embed-card">
-          <iframe class="reel-embed-iframe"
-            src="https://www.instagram.com/reel/DKMh7xXKF0W/embed/"
-            title="Sakshi &amp; Associates Instagram Reel 7"
-            loading="lazy"
-            allowfullscreen
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="ethos-detail-card" id="ethosDetailPanel" role="tabpanel" aria-live="polite">
+          <div class="ethos-detail-icon" id="ethosDetailIcon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="14" y2="17" />
+            </svg>
+          </div>
+          <div>
+            <div class="ethos-detail-kicker" id="ethosDetailKicker">Stage 01 / Site Survey &amp; BOQ</div>
+            <h3 class="ethos-detail-title" id="ethosDetailTitle">01 — Site Survey &amp; BOQ</h3>
+            <p class="ethos-detail-desc" id="ethosDetailDesc">
+              Initial site inspection, level assessment, scope review, and structured Bill of Quantities (BOQ) preparation to establish transparent budget and engineering baselines before excavation.
+            </p>
+            <p class="ethos-detail-note">
+              Note: This workflow summarizes our general engineering approach; actual stage sequence adapts to specific project scope and site conditions.
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       8. WHY CHOOSE US (5 CORE PILLARS)
+       8B. INDUSTRIAL ENVIRONMENTS SUPPORTED
        ========================================================================= -->
-  <section class="section-spacing bg-white" aria-label="Why Choose Sakshi & Associates">
+  <section class="section-spacing bg-white" aria-label="Industrial Environments Supported">
     <div class="container">
-      <div style="text-align: center; max-width: 760px; margin: 0 auto;">
-        <span class="eyebrow" style="justify-content: center;">Our Engineering Ethos</span>
-        <h2 class="section-title">Built on Trust. Driven by Engineering.</h2>
+      <div style="text-align: center; max-width: 780px; margin: 0 auto;">
+        <span class="eyebrow" style="justify-content: center;">Application Environments</span>
+        <h2 class="section-title">Built for Industrial &amp; Commercial Environments</h2>
         <p class="section-subtitle" style="margin: 0 auto;">
-          We operate with engineering clarity and disciplined site management, delivering predictable timelines,
-          structural durability, and transparent client communication.
+          Our factory shed construction, RCC civil work, and industrial packaging supply capabilities are structured to support operations across core manufacturing sectors.
         </p>
       </div>
 
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-index">01</div>
-          <h3 class="pillar-title">Engineering-Focused Approach</h3>
-          <p class="pillar-desc">
-            Direct leadership by qualified civil engineers ensuring structural calculations, material specifications,
-            and site testing adhere strictly to standard civil codes.
-          </p>
+      <div class="sectors-grid">
+        <div class="sector-pill-card">
+          <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6v4l3 5v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8l3-5V3z" />
+            <line x1="8" y1="15" x2="16" y2="15" />
+          </svg>
+          <span class="sector-name">Pharmaceuticals</span>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-index">02</div>
-          <h3 class="pillar-title">Quality &amp; Workmanship</h3>
-          <p class="pillar-desc">
-            Rigorous quality control on aggregate grading, rebar tying, concrete slump testing, and compaction to
-            guarantee resilient, defect-free construction.
-          </p>
+        <div class="sector-pill-card">
+          <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+          <span class="sector-name">Packaging</span>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-index">03</div>
-          <h3 class="pillar-title">Project Coordination</h3>
-          <p class="pillar-desc">
-            Synchronized scheduling across excavation, MEP conduit routing, masonry, and fabrication to prevent handover
-            delays and costly rework.
-          </p>
+        <div class="sector-pill-card">
+          <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 12 12 17 22 12" />
+            <polyline points="2 17 12 22 22 17" />
+          </svg>
+          <span class="sector-name">Plastics</span>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-index">04</div>
-          <h3 class="pillar-title">Transparent Communication</h3>
-          <p class="pillar-desc">
-            Itemized BOQ billing, regular on-site milestone reporting, and open client dialogue that eliminates budget
-            surprises and scope ambiguity.
-          </p>
+        <div class="sector-pill-card">
+          <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+            <path d="M8 4v16M16 4v16" />
+          </svg>
+          <span class="sector-name">Textiles</span>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-index">05</div>
-          <h3 class="pillar-title">Combined Group Experience</h3>
-          <p class="pillar-desc">
-            Leveraging 15+ years of combined group heritage with associated sister concern Ratan Construction for
-            established vendor networks and seasoned site crews.
+        <div class="sector-pill-card">
+          <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="1" y="4" width="15" height="12" rx="1" />
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+            <circle cx="5.5" cy="18.5" r="2" />
+            <circle cx="18.5" cy="18.5" r="2" />
+          </svg>
+          <span class="sector-name">Logistics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8C. CLIENT TRUST — GOOGLE RATING SUMMARY
+       ========================================================================= -->
+  <section class="section-spacing bg-off-white" aria-label="What Our Clients Say">
+    <div class="container">
+      <div style="margin-bottom: 1.5rem;">
+        <span class="eyebrow">Client Reputation</span>
+        <h2 class="section-title">What Our Clients Say</h2>
+      </div>
+
+      <div class="google-review-card">
+        <div style="max-width: 680px;">
+          <div class="google-rating-row">
+            <svg class="google-emblem" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
+            </svg>
+            <span class="google-rating-value">5.0 Google Rating &middot; 26 Reviews</span>
+            <span class="google-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p class="intro-paragraph" style="margin-bottom: 0;">
+            Sakshi &amp; Associates holds a 5.0 rating across 26 reviews on Google for civil engineering, industrial construction, and turnkey coordination in Silvassa.
           </p>
+          <div class="google-review-status" id="gbpStatusNote" hidden>
+            Direct Google Business Profile link pending official profile URL confirmation from the business owner.
+          </div>
+        </div>
+
+        <div>
+          <button type="button" id="readGoogleReviewsBtn" class="btn btn-secondary" aria-expanded="false"
+            aria-controls="gbpStatusNote">
+            <span>Read Our Google Reviews</span>
+          </button>
         </div>
       </div>
     </div>

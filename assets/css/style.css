@@ -935,20 +935,33 @@ select {
   transform: scale(1);
 }
 
-/* Focal positions ensure human subjects / faces are 100% visible */
+/* Focal positions showcase genuine industrial steelwork & construction scenes */
 .hero-slide-1 {
-  background-image: url('../images/hero/hero-bg-real.webp');
-  background-position: right 20%;
-}
-
-.hero-slide-2 {
-  background-image: url('../images/hero/hero-cinematic.jpg');
+  background-image: url('../images/construction/site-work-4.jpeg');
   background-position: center center;
 }
 
+.hero-slide-2 {
+  background-image: url('../images/hero/hero-industrial-banner.jpg');
+  background-position: center 40%;
+}
+
 .hero-slide-3 {
-  background-image: url('../images/hero/hero-bg-2.webp');
-  background-position: center top;
+  background-image: url('../images/construction/site-work-6.jpeg');
+  background-position: center center;
+}
+
+.hero-blueprint-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent 25%, rgba(0, 0, 0, 0.7) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 25%, rgba(0, 0, 0, 0.7) 100%);
 }
 
 .hero-overlay {
@@ -998,11 +1011,10 @@ select {
 
 .hero-title {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5.8vw, 4.75rem);
+  font-size: clamp(2.35rem, 4.9vw, 4.15rem);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
   margin-bottom: var(--space-sm);
   color: var(--color-white);
 }
@@ -2350,15 +2362,15 @@ select {
   }
 
   .hero-slide-1 {
-    background-position: 70% 20%;
+    background-position: center center;
   }
 
   .hero-slide-2 {
-    background-position: center 30%;
+    background-position: center 35%;
   }
 
   .hero-slide-3 {
-    background-position: center top;
+    background-position: center center;
   }
 
   .hero-title {
@@ -3895,6 +3907,7 @@ select {
   .floating-whatsapp,
   .floating-whatsapp-tooltip,
   .reel-embed-card,
+  .hero-slide,
   .hero-line,
   .intro-floating-badge,
   .split-media-badge,
@@ -3903,7 +3916,12 @@ select {
   .gallery-item,
   .gallery-item img,
   .gallery-zoom-badge,
-  .gallery-reel-card {
+  .gallery-reel-card,
+  .capability-stage-media img,
+  .blueprint-reel-thumb img,
+  .machinery-card,
+  .sector-pill-card,
+  .ethos-progress-fill {
     transition: none !important;
     animation: none !important;
     transform: none !important;
@@ -3912,5 +3930,675 @@ select {
 
   .reels-track {
     scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   HOMEPAGE UPGRADE: INTERACTIVE SWITCHER, MACHINERY, REELS, TIMELINE, SECTORS & REVIEWS
+   ========================================================================== */
+
+/* 1. Interactive Split-Screen Capability Switcher */
+.capability-switcher-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2.25rem;
+  align-items: stretch;
+}
+
+.capability-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.capability-nav-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+  padding: 1.25rem 1.375rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.capability-nav-btn:hover {
+  border-color: var(--color-champagne-gold);
+  box-shadow: var(--shadow-subtle);
+  transform: translateX(3px);
+}
+
+.capability-nav-btn.active {
+  background-color: var(--color-white);
+  border-color: var(--color-champagne-gold);
+  border-left-color: var(--color-champagne-gold);
+  box-shadow: var(--shadow-subtle);
+}
+
+.capability-nav-btn:focus-visible {
+  outline: 2px solid var(--color-midnight-navy);
+  outline-offset: 2px;
+}
+
+.capability-nav-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-champagne-dark);
+  padding: 0.25rem 0.5rem;
+  background-color: rgba(208, 163, 108, 0.14);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.capability-nav-btn.active .capability-nav-num {
+  background-color: var(--color-midnight-navy);
+  color: var(--color-white);
+}
+
+.capability-nav-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-deep-charcoal);
+  margin-bottom: 0.2rem;
+}
+
+.capability-nav-sub {
+  display: block;
+  font-size: 0.84375rem;
+  color: var(--color-medium-grey);
+  line-height: 1.45;
+}
+
+.capability-stage {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-subtle);
+}
+
+.capability-stage-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background-color: #1E242B;
+  overflow: hidden;
+}
+
+.capability-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.capability-stage.is-switching .capability-stage-media img {
+  opacity: 0.45;
+}
+
+.capability-stage-tag {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.35rem 0.75rem;
+  background-color: rgba(23, 43, 58, 0.9);
+  border-left: 3px solid var(--color-champagne-gold);
+  color: var(--color-champagne-light);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.capability-stage-body {
+  padding: 1.875rem 2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.capability-stage-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-deep-charcoal);
+  margin-bottom: 0.625rem;
+}
+
+.capability-stage-desc {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.125rem;
+}
+
+.capability-stage-note {
+  font-size: 0.8125rem;
+  color: var(--color-medium-grey);
+  padding: 0.625rem 0.875rem;
+  background-color: var(--color-off-white);
+  border-left: 2px solid var(--color-champagne-gold);
+  margin-bottom: 1.375rem;
+}
+
+.capability-stage-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* 2. Product Card Compact Highlights */
+.product-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(34, 38, 41, 0.08);
+  font-size: 0.84375rem;
+  color: var(--color-medium-grey);
+}
+
+.product-highlight-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.product-highlight-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-champagne-gold);
+  flex-shrink: 0;
+}
+
+/* 3. Machinery & Equipment Capability Strip */
+.machinery-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.machinery-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.machinery-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-champagne-gold);
+  box-shadow: var(--shadow-hover);
+}
+
+.machinery-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background-color: rgba(208, 163, 108, 0.14);
+  color: var(--color-deep-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.machinery-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-deep-charcoal);
+  margin-bottom: 0.25rem;
+}
+
+.machinery-card-desc {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-medium-grey);
+  margin: 0;
+}
+
+.machinery-disclaimer {
+  margin-top: 1.25rem;
+  font-size: 0.84375rem;
+  color: var(--color-medium-grey);
+}
+
+/* 4. Three-Column Instagram Preview Grid */
+.blueprint-reels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.blueprint-reel-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.blueprint-reel-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-champagne-gold);
+  box-shadow: var(--shadow-hover);
+}
+
+.blueprint-reel-card:focus-visible {
+  outline: 2px solid var(--color-midnight-navy);
+  outline-offset: 2px;
+}
+
+.blueprint-reel-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #1E242B;
+}
+
+.blueprint-reel-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blueprint-reel-card:hover .blueprint-reel-thumb img {
+  transform: scale(1.05);
+}
+
+.blueprint-reel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(23, 43, 58, 0.72) 0%, rgba(23, 43, 58, 0.15) 55%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blueprint-play-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-deep-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.blueprint-reel-card:hover .blueprint-play-badge {
+  transform: scale(1.08);
+  background-color: var(--color-champagne-gold);
+}
+
+.blueprint-reel-body {
+  padding: 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex-grow: 1;
+}
+
+.blueprint-reel-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-champagne-dark);
+}
+
+.blueprint-reel-title {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-deep-charcoal);
+}
+
+.blueprint-reel-link-row {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-midnight-navy);
+}
+
+/* 5. Interactive 5-Stage Engineering Ethos Timeline */
+.ethos-timeline-wrapper {
+  margin-top: 2.5rem;
+}
+
+.ethos-track-shell {
+  position: relative;
+}
+
+.ethos-track-line {
+  position: absolute;
+  top: 22px;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background-color: var(--color-light-grey);
+  z-index: 1;
+}
+
+.ethos-progress-fill {
+  height: 100%;
+  width: var(--ethos-progress, 0%);
+  background-color: var(--color-champagne-gold);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ethos-steps-nav {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ethos-step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.625rem;
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+.ethos-step-btn:focus-visible {
+  outline: 2px solid var(--color-midnight-navy);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.ethos-step-marker {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-light-grey);
+  color: var(--color-medium-grey);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.ethos-step-btn:hover .ethos-step-marker {
+  border-color: var(--color-champagne-gold);
+  color: var(--color-deep-charcoal);
+}
+
+.ethos-step-btn.active .ethos-step-marker,
+.ethos-step-btn.is-complete .ethos-step-marker {
+  background-color: var(--color-midnight-navy);
+  border-color: var(--color-champagne-gold);
+  color: var(--color-white);
+}
+
+.ethos-step-btn.active .ethos-step-marker {
+  transform: scale(1.08);
+  box-shadow: 0 4px 14px rgba(23, 43, 58, 0.2);
+}
+
+.ethos-step-label {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-medium-grey);
+  line-height: 1.3;
+}
+
+.ethos-step-btn.active .ethos-step-label {
+  color: var(--color-deep-charcoal);
+}
+
+.ethos-detail-card {
+  margin-top: 2rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-top: 3px solid var(--color-champagne-gold);
+  border-radius: 4px;
+  padding: 2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.ethos-detail-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  background-color: rgba(208, 163, 108, 0.14);
+  color: var(--color-deep-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ethos-detail-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-champagne-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.ethos-detail-title {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--color-deep-charcoal);
+  margin-bottom: 0.5rem;
+}
+
+.ethos-detail-desc {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.ethos-detail-note {
+  font-size: 0.8125rem;
+  color: var(--color-medium-grey);
+  margin: 0;
+}
+
+/* 6. Industrial Environments Supported Strip */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.sector-pill-card {
+  background-color: var(--color-off-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.625rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sector-pill-card:hover {
+  border-color: var(--color-champagne-gold);
+  transform: translateY(-2px);
+}
+
+.sector-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-deep-navy);
+}
+
+.sector-name {
+  font-family: var(--font-heading);
+  font-size: 0.96875rem;
+  font-weight: 700;
+  color: var(--color-deep-charcoal);
+}
+
+/* 7. Google Rating Trust Section */
+.google-review-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-left: 4px solid var(--color-champagne-gold);
+  border-radius: 4px;
+  padding: 2.25rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-subtle);
+}
+
+.google-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.625rem;
+}
+
+.google-emblem {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.google-rating-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-deep-charcoal);
+}
+
+.google-stars {
+  color: #F59E0B;
+  font-size: 1.125rem;
+  letter-spacing: 2px;
+}
+
+.google-review-status {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-off-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+/* Responsive Breakpoints for Homepage Upgrade Modules */
+@media (max-width: 1023px) {
+  .capability-switcher-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .machinery-strip-grid,
+  .blueprint-reels-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  .ethos-track-line {
+    display: none;
+  }
+
+  .ethos-steps-nav {
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+    border-left: 2px solid var(--color-light-grey);
+    padding-left: 1rem;
+  }
+
+  .ethos-step-btn {
+    flex-direction: row;
+    text-align: left;
+    gap: 0.875rem;
+  }
+
+  .ethos-detail-card {
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .machinery-strip-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(260px, 82vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+  }
+
+  .machinery-card {
+    scroll-snap-align: start;
+  }
+
+  .sectors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .google-review-card {
+    padding: 1.5rem;
   }
 }

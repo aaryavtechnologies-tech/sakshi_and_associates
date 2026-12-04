@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initFactualCounters();
   initCapabilityExplorer();
+  initExpertiseSwitcher();
+  initEthosTimeline();
+  initGoogleReviewLinkNote();
   initGalleryFilters();
   initLightbox();
   initFaqAccordion();
@@ -455,6 +458,208 @@ function initCapabilityExplorer() {
         panel.classList.toggle('active', panel.id === targetId);
       });
     });
+  });
+}
+
+/**
+ * 8B. Homepage Interactive Split-Screen Capability Switcher
+ */
+function initExpertiseSwitcher() {
+  const switcher = document.getElementById('expertiseSwitcher');
+  if (!switcher) return;
+
+  const navBtns = Array.from(switcher.querySelectorAll('.capability-nav-btn'));
+  const stage = document.getElementById('capabilityStage');
+  const stageImg = document.getElementById('capabilityStageImg');
+  const stageTag = document.getElementById('capabilityStageTag');
+  const stageTitle = document.getElementById('capabilityStageTitle');
+  const stageDesc = document.getElementById('capabilityStageDesc');
+  const stageNote = document.getElementById('capabilityStageNote');
+  const stageLink = document.getElementById('capabilityStageLink');
+
+  if (!navBtns.length || !stage) return;
+
+  const capabilities = [
+    {
+      tag: '01 / Industrial Construction',
+      img: 'assets/images/construction/site-work-4.jpeg',
+      alt: 'Industrial factory shed structural steel rafters and construction site',
+      title: 'Industrial Construction',
+      desc: 'Turnkey civil construction for manufacturing facilities, factory sheds, PEB foundations, heavy machinery beds and industrial utility structures.',
+      note: 'Scope covers industrial sheds, machine foundations, and on-site civil utilities.',
+      href: 'services.html#industrial'
+    },
+    {
+      tag: '02 / Infrastructure Development (Illustrative)',
+      img: 'assets/images/construction/industrial-road-infrastructure.jpg',
+      alt: 'Illustrative industrial site grading and concrete access road',
+      title: 'Infrastructure Development',
+      desc: 'Site grading, internal industrial roads, storm-water drainage networks, culverts and civil site development.',
+      note: 'Illustrative industrial infrastructure imagery representing core grading and drainage capabilities.',
+      href: 'services.html#infrastructure'
+    },
+    {
+      tag: '03 / Residential Projects',
+      img: 'assets/images/construction/road-grading.webp',
+      alt: 'Multi-unit reinforced concrete RCC frame structure and slab formwork',
+      title: 'Residential Projects',
+      desc: 'RCC frame structures, bungalows, multi-unit residential apartments, waterproofing and structural renovations.',
+      note: 'Reinforced cement concrete framing, waterproofing, and structural renovation works.',
+      href: 'services.html#residential'
+    },
+    {
+      tag: '04 / Project Management & Consultancy (Illustrative)',
+      img: 'assets/images/construction/civil-consultancy-boq.jpg',
+      alt: 'Illustrative engineering drawings, scale ruler, and site supervision',
+      title: 'Project Management & Consultancy',
+      desc: 'Engineering planning, BOQ estimation, vendor coordination, quality assurance and on-site civil supervision.',
+      note: 'Illustrative site engineering workspace representing civil consultancy and BOQ estimation.',
+      href: 'services.html#consultancy'
+    }
+  ];
+
+  const activate = (idx) => {
+    const item = capabilities[idx];
+    if (!item) return;
+
+    navBtns.forEach((b, i) => {
+      const isSelected = i === idx;
+      b.classList.toggle('active', isSelected);
+      b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+
+    stage.classList.add('is-switching');
+    window.setTimeout(() => {
+      if (stageImg) {
+        stageImg.src = item.img;
+        stageImg.alt = item.alt;
+      }
+      if (stageTag) stageTag.textContent = item.tag;
+      if (stageTitle) stageTitle.textContent = item.title;
+      if (stageDesc) stageDesc.textContent = item.desc;
+      if (stageNote) stageNote.textContent = item.note;
+      if (stageLink) stageLink.setAttribute('href', item.href);
+      stage.classList.remove('is-switching');
+    }, 120);
+  };
+
+  navBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activate(idx));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = (idx + 1) % navBtns.length;
+        navBtns[next].focus();
+        activate(next);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = (idx - 1 + navBtns.length) % navBtns.length;
+        navBtns[prev].focus();
+        activate(prev);
+      }
+    });
+  });
+}
+
+/**
+ * 8C. Interactive 5-Stage Engineering Ethos Project Execution Timeline
+ */
+function initEthosTimeline() {
+  const timeline = document.getElementById('ethosTimeline');
+  if (!timeline) return;
+
+  const stepBtns = Array.from(timeline.querySelectorAll('.ethos-step-btn'));
+  const progressFill = document.getElementById('ethosProgressFill');
+  const iconBox = document.getElementById('ethosDetailIcon');
+  const kickerEl = document.getElementById('ethosDetailKicker');
+  const titleEl = document.getElementById('ethosDetailTitle');
+  const descEl = document.getElementById('ethosDetailDesc');
+
+  const stages = [
+    {
+      kicker: 'Stage 01 / Site Survey & BOQ',
+      title: '01 — Site Survey & BOQ',
+      desc: 'Initial site inspection, level assessment, scope review, and structured Bill of Quantities (BOQ) preparation to establish transparent budget and engineering baselines before excavation.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>'
+    },
+    {
+      kicker: 'Stage 02 / Foundation & Excavation',
+      title: '02 — Foundation & Excavation',
+      desc: 'Site clearance, bulk earthwork, trench excavation, leveling, and reinforced concrete bed casting tailored to structural load requirements and utility routing.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l7-4 7 4v12"/><path d="M9 20v-5h6v5"/></svg>'
+    },
+    {
+      kicker: 'Stage 03 / Structural Execution',
+      title: '03 — Structural Execution',
+      desc: 'Coordinated civil execution spanning RCC columns, beams, slab pours, masonry works, PEB structural erection, and site infrastructure connectivity under active supervision.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>'
+    },
+    {
+      kicker: 'Stage 04 / Quality Testing',
+      title: '04 — Quality Testing',
+      desc: 'Consistent visual and technical inspection of materials, alignment, concrete curing, formwork stability, and workmanship checks aligned with approved structural drawings.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'
+    },
+    {
+      kicker: 'Stage 05 / Project Handover',
+      title: '05 — Project Handover',
+      desc: 'Final site walkthrough, snag resolution, cleaning, billing closure, and orderly civil handover backed by clear engineering communication throughout execution.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+    }
+  ];
+
+  const selectStage = (idx) => {
+    const stage = stages[idx];
+    if (!stage) return;
+
+    stepBtns.forEach((btn, i) => {
+      btn.classList.toggle('active', i === idx);
+      btn.classList.toggle('is-complete', i < idx);
+      btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+
+    if (progressFill) {
+      const pct = (idx / Math.max(1, stages.length - 1)) * 100;
+      progressFill.style.setProperty('--ethos-progress', `${pct}%`);
+    }
+    if (iconBox) iconBox.innerHTML = stage.icon;
+    if (kickerEl) kickerEl.textContent = stage.kicker;
+    if (titleEl) titleEl.textContent = stage.title;
+    if (descEl) descEl.textContent = stage.desc;
+  };
+
+  stepBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectStage(idx));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const next = (idx + 1) % stepBtns.length;
+        stepBtns[next].focus();
+        selectStage(next);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prev = (idx - 1 + stepBtns.length) % stepBtns.length;
+        stepBtns[prev].focus();
+        selectStage(prev);
+      }
+    });
+  });
+
+  selectStage(0);
+}
+
+/**
+ * 8D. Google Reviews Trust Action Disclosure
+ */
+function initGoogleReviewLinkNote() {
+  const btn = document.getElementById('readGoogleReviewsBtn');
+  const note = document.getElementById('gbpStatusNote');
+  if (!btn || !note) return;
+
+  btn.addEventListener('click', () => {
+    const isHidden = note.hidden;
+    note.hidden = !isHidden;
+    btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
   });
 }
 
