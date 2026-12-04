@@ -2195,13 +2195,15 @@ select {
   opacity: 0.42;
 }
 
-/* Services Hero Right-Side Architectural Fade */
+/* Services, Products & Contact Hero Right-Side Architectural Fade */
 .page-hero--services,
+.page-hero--products,
 .page-hero--contact {
   background-color: #1E242B;
 }
 
-.page-hero--services .page-hero-bg {
+.page-hero--services .page-hero-bg,
+.page-hero--products .page-hero-bg {
   background-position: right center;
   background-size: cover;
   opacity: 0.78;
@@ -2216,6 +2218,7 @@ select {
 }
 
 .page-hero--services .page-hero-overlay,
+.page-hero--products .page-hero-overlay,
 .page-hero--contact .page-hero-overlay {
   background: linear-gradient(90deg, #1E242B 45%, rgba(30, 36, 43, 0.35) 100%);
 }
@@ -3811,12 +3814,14 @@ select {
   }
 
   .page-hero--services .page-hero-bg,
+  .page-hero--products .page-hero-bg,
   .page-hero--contact .page-hero-bg {
     background-position: center;
     opacity: 0.45;
   }
 
   .page-hero--services .page-hero-overlay,
+  .page-hero--products .page-hero-overlay,
   .page-hero--contact .page-hero-overlay {
     background: linear-gradient(180deg, rgba(30, 36, 43, 0.88) 0%, rgba(30, 36, 43, 0.94) 100%);
   }
@@ -3926,7 +3931,13 @@ select {
   .excellence-card,
   .svc-explorer-tab,
   .exec-progress-fill,
-  .req-selector-btn {
+  .req-selector-btn,
+  .product-cat-link,
+  .product-range-card,
+  .enquiry-step-card,
+  .page-hero--products .page-hero-content,
+  .faq-icon,
+  .faq-body {
     transition: none !important;
     animation: none !important;
     transform: none !important;
@@ -5263,5 +5274,311 @@ select {
 
   .req-selector-result {
     padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   PRODUCTS PAGE UPGRADE: HERO ANIMATION, STICKY CATEGORY NAV, SHOWCASES & RANGE
+   ========================================================================== */
+@keyframes productsHeroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-hero--products .page-hero-content {
+  animation: productsHeroEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Compact Product Category Navigation Bar */
+.product-cat-bar {
+  background-color: var(--color-off-white);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+  z-index: 90;
+}
+
+@media (min-width: 768px) {
+  .product-cat-bar {
+    position: sticky;
+    top: var(--header-height);
+    background-color: rgba(247, 248, 248, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgba(23, 43, 58, 0.04);
+  }
+
+  .product-section,
+  #productComparison,
+  #enquiryProcess,
+  #bulk-quotation,
+  #productFaq {
+    scroll-margin-top: calc(var(--header-height) + 4.5rem);
+  }
+}
+
+.product-cat-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  padding: 0.75rem 0;
+}
+
+.product-cat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 1rem;
+  border-radius: var(--btn-radius);
+  border: 1px solid #DFE3E7;
+  background-color: var(--color-white);
+  color: var(--color-deep-charcoal);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-cat-link:hover {
+  border-color: var(--color-champagne-gold);
+  color: var(--color-midnight-navy);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 43, 58, 0.06);
+}
+
+.product-cat-link.active {
+  background-color: var(--color-midnight-navy);
+  border-color: var(--color-midnight-navy);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(23, 43, 58, 0.14);
+}
+
+.product-cat-link:focus-visible {
+  outline: 2px solid var(--color-champagne-gold);
+  outline-offset: 2px;
+}
+
+.product-cat-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-champagne-dark);
+}
+
+.product-cat-link.active .product-cat-num {
+  color: var(--color-champagne-light);
+}
+
+/* Consistent 3:2 Product Showcase Photography */
+.product-showcase-media img {
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 1024px) {
+  .product-section .editorial-split-grid.reversed .split-media-wrapper {
+    order: -1;
+  }
+}
+
+/* Structured Product Information Panel */
+.product-info-card {
+  margin-top: 1.5rem;
+  border: 1px solid #E5E7EB;
+  border-left: 3px solid var(--color-champagne-gold);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.product-info-card-header {
+  background-color: #F0F3F5;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid #E5E7EB;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-midnight-navy);
+}
+
+.product-info-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-info-row {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 0.75rem 1rem;
+  padding: 0.78rem 1.25rem;
+  border-bottom: 1px solid #E5E7EB;
+  font-size: 0.875rem;
+  align-items: center;
+}
+
+.product-info-row:nth-child(even) {
+  background-color: #F9FAFB;
+}
+
+.product-info-row:last-child {
+  border-bottom: none;
+}
+
+.product-info-label {
+  font-weight: 700;
+  color: var(--color-deep-charcoal);
+}
+
+.product-info-val {
+  color: var(--color-light-charcoal);
+  line-height: 1.5;
+}
+
+/* Quick Discovery / Product Range Comparison Grid */
+.product-range-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.product-range-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-light-grey);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-range-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-champagne-gold);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-range-thumb {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-off-white);
+}
+
+.product-range-thumb img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.product-range-body {
+  padding: 1.5rem 1.65rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-range-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.product-range-actions .btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.75rem 1rem;
+  font-size: 0.84rem;
+}
+
+/* 3-Stage Supply Enquiry Process */
+.enquiry-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+  position: relative;
+}
+
+@media (min-width: 1025px) {
+  .enquiry-process-grid::before {
+    content: '';
+    position: absolute;
+    top: 2.65rem;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(208, 163, 108, 0.55) 12%, rgba(208, 163, 108, 0.55) 88%, transparent);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .enquiry-step-card:not(:last-child)::after {
+    content: '\2192';
+    position: absolute;
+    top: 1.85rem;
+    right: -1.42rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--color-off-white);
+    border: 1px solid rgba(208, 163, 108, 0.55);
+    color: var(--color-champagne-dark);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .product-range-grid,
+  .enquiry-process-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .product-cat-list {
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.65rem 0.125rem;
+  }
+
+  .product-cat-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-info-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .product-range-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

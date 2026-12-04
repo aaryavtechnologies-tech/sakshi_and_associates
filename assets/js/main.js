@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryFilters();
   initLightbox();
   initFaqAccordion();
+  initProductCategoryNav();
 });
 
 /**
@@ -315,6 +316,8 @@ function initScrollAnimations() {
     '.leadership-grid .leader-card',
     '.pillars-grid .pillar-card',
     '.workflow-grid .workflow-card',
+    '.product-range-grid .product-range-card',
+    '.enquiry-process-grid .enquiry-step-card',
     '.gallery-grid .gallery-item',
     '.faq-accordion .faq-item'
   ];
@@ -1030,4 +1033,77 @@ function initFaqAccordion() {
       trigger.setAttribute('aria-expanded', !isActive ? 'true' : 'false');
     });
   });
+}
+
+/**
+ * 12. Products Page Category Navigation & Scrollspy
+ */
+function initProductCategoryNav() {
+  const navBar = document.getElementById('productCatNav');
+  if (!navBar) return;
+
+  const links = Array.from(navBar.querySelectorAll('.product-cat-link'));
+  const sections = links
+    .map(link => {
+      const id = link.getAttribute('href')?.replace(/^#/, '');
+      const el = id ? document.getElementById(id) : null;
+      return el ? { id, el, link } : null;
+    })
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  const setActive = (activeId) => {
+    links.forEach(link => {
+      const isMatch = link.getAttribute('href') === `#${activeId}`;
+      link.classList.toggle('active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href')?.replace(/^#/, '');
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      setActive(id);
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  let ticking = false;
+  const updateOnScroll = () => {
+    const headerHeight = document.getElementById('siteHeader')?.offsetHeight || 88;
+    const barHeight = navBar.offsetHeight || 54;
+    const checkLine = headerHeight + barHeight + 70;
+
+    let currentId = sections[0].id;
+    sections.forEach(({ id, el }) => {
+      if (el.getBoundingClientRect().top <= checkLine) {
+        currentId = id;
+      }
+    });
+
+    setActive(currentId);
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateOnScroll);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+
+  updateOnScroll();
 }

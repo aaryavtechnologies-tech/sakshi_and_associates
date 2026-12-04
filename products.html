@@ -226,7 +226,7 @@
   </aside>
 
   <!-- Page Hero -->
-  <section class="page-hero" aria-label="Products Page Hero">
+  <section class="page-hero page-hero--products" id="productsHero" aria-label="Products Page Hero">
     <div class="page-hero-overlay"></div>
     <div class="page-hero-bg" style="background-image: url('assets/images/products/wooden-pallets.jpg');"></div>
     <div class="container">
@@ -234,335 +234,525 @@
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
           <a href="index.html">Home</a> &rsaquo; <span>Products</span>
         </nav>
-        <span class="eyebrow" style="color: var(--color-champagne-light); margin-bottom: 0.5rem;">Materials
-          Division</span>
-        <h1 class="page-hero-title">Industrial Material Supply</h1>
+        <span class="eyebrow" style="color: var(--color-champagne-light); margin-bottom: 0.5rem;">Industrial Materials &amp; Products</span>
+        <h1 class="page-hero-title">Reliable Materials for Industrial Requirements.</h1>
         <p class="page-hero-lead">
-          Supplying heavy-duty wooden top sheets, industrial pallets, and PVC sheets directly to manufacturing plants
-          and logistics hubs.
+          Explore the industrial material products offered by Sakshi &amp; Associates, including wooden pallets,
+          industrial PVC sheets and wooden top sheets. Connect with our team for product information and quotations.
         </p>
 
-        <!-- Quick Anchor Navigation -->
-        <nav class="service-anchor-pills" aria-label="Product Categories Quick Navigation">
-          <a href="#wooden-top-sheets" class="service-anchor-pill">&darr; Wooden Top Sheets (Flagship)</a>
-          <a href="#industrial-wooden-pallets" class="service-anchor-pill">&darr; Industrial Wooden Pallets</a>
-          <a href="#industrial-pvc-sheets" class="service-anchor-pill">&darr; Industrial PVC Sheets</a>
-        </nav>
+        <div class="service-cta-row">
+          <a href="#wooden-pallets" class="btn btn-champagne">
+            <span>Explore Products</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg>
+          </a>
+          <a href="#bulk-quotation" class="btn btn-outline-white">Request a Quotation</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Product 1: Wooden Top Sheets (Flagship Industrial Packaging Product) -->
-  <section class="section-spacing bg-white product-section" id="wooden-top-sheets" aria-label="Wooden Top Sheets">
+  <!-- Compact Product Category Navigation Bar -->
+  <nav class="product-cat-bar" id="productCatNav" aria-label="Product Category Navigation">
+    <div class="container">
+      <div class="product-cat-list">
+        <a href="#wooden-pallets" class="product-cat-link active" aria-current="true">
+          <span class="product-cat-num">01.</span>
+          <span>Industrial Wooden Pallets</span>
+        </a>
+        <a href="#pvc-sheets" class="product-cat-link">
+          <span class="product-cat-num">02.</span>
+          <span>Industrial PVC Sheets</span>
+        </a>
+        <a href="#wooden-top-sheets" class="product-cat-link">
+          <span class="product-cat-num">03.</span>
+          <span>Industrial Wooden Top Sheets</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Product 01: Industrial Wooden Pallets (Image Left, Info Right) -->
+  <section class="section-spacing bg-white product-section" id="wooden-pallets" aria-label="Industrial Wooden Pallets">
+    <span id="industrial-wooden-pallets" class="section-anchor-alias" aria-hidden="true"></span>
     <div class="container">
       <div class="editorial-split-grid">
-        <div class="split-media-wrapper">
-          <img src="assets/images/products/wooden-top-sheets.jpg" alt="Industrial Wooden Top Sheets for Packaging"
+        <div class="split-media-wrapper product-showcase-media">
+          <img src="assets/images/products/wooden-pallets.jpg" alt="Stacked industrial wooden pallets arranged in a warehouse"
             loading="lazy">
-          <div class="split-media-badge split-media-badge--top">
-            <div class="split-media-badge-title">Flagship Material</div>
-            <div class="split-media-badge-text">Heavy Paper Roll &amp; Packaging Protection</div>
+          <div class="split-media-badge">
+            <div class="split-media-badge-title">01 / Industrial Wooden Pallets</div>
+            <div class="split-media-badge-text">Warehousing &amp; Material Handling</div>
           </div>
         </div>
 
         <div>
-          <span class="eyebrow">Flagship Product &middot; Packaging Grade</span>
-          <h2 class="section-title">Industrial Wooden Top Sheets</h2>
+          <span class="discipline-kicker">Product 01 &middot; Warehousing &amp; Material Handling</span>
+          <h2 class="section-title">Industrial Wooden Pallets</h2>
           <p class="intro-paragraph">
-            Engineered specifically to meet the rigorous packaging and logistics demands of paper mills, yarn
-            manufacturers, and industrial packaging plants in the Silvassa-Vapi manufacturing belt. These sheets provide
-            uniform top load dispersion and eliminate steel strapping cut damage during transport.
+            Wooden pallets for industrial storage, material handling and goods transportation requirements.
           </p>
 
-          <div class="tech-spec-table-wrapper">
-            <table class="tech-spec-table">
-              <thead>
-                <tr>
-                  <th>Technical Parameter</th>
-                  <th>Standard Specification</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Primary Application</strong></td>
-                  <td>Paper reel protection, yarn palletizing, cargo load leveling</td>
-                </tr>
-                <tr>
-                  <td><strong>Standard Dimensions</strong></td>
-                  <td>1200 &times; 1000 mm, 1140 &times; 1140 mm (Custom sizes available)</td>
-                </tr>
-                <tr>
-                  <td><strong>Thickness Range</strong></td>
-                  <td>9 mm to 18 mm high-density engineered wood</td>
-                </tr>
-                <tr>
-                  <td><strong>Edge Profile</strong></td>
-                  <td>Sanded straight edge / rounded corners upon request</td>
-                </tr>
-                <tr>
-                  <td><strong>Moisture Content</strong></td>
-                  <td>Kiln-dried &lt; 14% preventing fungal growth</td>
-                </tr>
-              </tbody>
-            </table>
+          <ul class="feature-check-list">
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>Designed for factory storage, warehouse movement and goods transportation</span>
+            </li>
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>2-way and 4-way forklift handling configurations</span>
+            </li>
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>Bulk supply enquiries supported for industrial buyers</span>
+            </li>
+          </ul>
+
+          <div class="product-info-card">
+            <div class="product-info-card-header">Product Information</div>
+            <div class="product-info-rows">
+              <div class="product-info-row">
+                <span class="product-info-label">Product</span>
+                <span class="product-info-val">Industrial Wooden Pallets</span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Configurations</span>
+                <span class="product-info-val">2-Way &amp; 4-Way Forklift Handling</span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Pricing</span>
+                <span class="product-info-val"><span class="price-pill">Price on Request</span></span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Specifications</span>
+                <span class="product-info-val">Contact our team for dimensions, specifications, and availability.</span>
+              </div>
+            </div>
           </div>
 
           <div class="service-cta-row">
-            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates,%20I%20would%20like%20to%20request%20a%20volume%20quote%20for%20Industrial%20Wooden%20Top%20Sheets."
+            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20would%20like%20to%20enquire%20about%20Industrial%20Wooden%20Pallets.%20Please%20share%20product%20details%20and%20a%20quotation."
               target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
-                  d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z" />
+                <path
+                  d="M16.56 14.07c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.76 2.69 4.26 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z" />
               </svg>
-              <span>Instant WhatsApp Quote</span>
+              <span>Enquire About Wooden Pallets</span>
             </a>
-            <a href="contact.html?service=wooden-top-sheets" class="btn btn-secondary">Request Bulk Quote</a>
+            <a href="contact.html?service=wooden-pallets" class="btn btn-secondary">Contact for Details</a>
           </div>
-          <p class="product-availability-note">Direct Dispatch from Silvassa</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Product 2: Industrial Wooden Pallets (Reversed Editorial Split) -->
-  <section class="section-spacing bg-off-white product-section" id="industrial-wooden-pallets"
-    aria-label="Industrial Wooden Pallets">
-    <span id="wooden-pallets" class="section-anchor-alias" aria-hidden="true"></span>
+  <!-- Product 02: Industrial PVC Sheets (Info Left, Image Right) -->
+  <section class="section-spacing bg-off-white product-section" id="pvc-sheets" aria-label="Industrial PVC Sheets">
+    <span id="industrial-pvc-sheets" class="section-anchor-alias" aria-hidden="true"></span>
     <div class="container">
       <div class="editorial-split-grid reversed">
         <div>
-          <span class="eyebrow">Warehousing &amp; Export</span>
-          <h2 class="section-title">Heavy-Duty Industrial Wooden Pallets</h2>
+          <span class="discipline-kicker">Product 02 &middot; Lining &amp; Protection</span>
+          <h2 class="section-title">Industrial PVC Sheets</h2>
           <p class="intro-paragraph">
-            Constructed for heavy factory material movement, containerized export shipments, and high-bay warehouse
-            racking. Available in standard 4-way forklift entry and heavy-duty reversible configurations capable of
-            enduring rigorous dynamic logistics loads.
+            PVC sheet products for industrial and material-related requirements. Contact our team to discuss the
+            specifications relevant to your application.
           </p>
 
-          <div class="tech-spec-table-wrapper">
-            <table class="tech-spec-table">
-              <thead>
-                <tr>
-                  <th>Technical Parameter</th>
-                  <th>Standard Specification</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Pallet Entry</strong></td>
-                  <td>4-Way Forklift Entry &middot; 2-Way Pallet Truck Entry</td>
-                </tr>
-                <tr>
-                  <td><strong>Standard Sizes</strong></td>
-                  <td>1200 &times; 1000 mm, 1200 &times; 800 mm (Euro), Custom heavy industrial</td>
-                </tr>
-                <tr>
-                  <td><strong>Static Load Capacity</strong></td>
-                  <td>1500 kg to 3000 kg depending on stringer configuration</td>
-                </tr>
-                <tr>
-                  <td><strong>Dynamic Load Capacity</strong></td>
-                  <td>1000 kg to 1500 kg during forklift transit</td>
-                </tr>
-                <tr>
-                  <td><strong>Fasteners</strong></td>
-                  <td>Helical drive screws &amp; ring-shank nails preventing looseness</td>
-                </tr>
-              </tbody>
-            </table>
+          <ul class="feature-check-list">
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>Industrial PVC plain sheets for factory floor protection and lining</span>
+            </li>
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>Suitable for moisture lining and interior partition applications</span>
+            </li>
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>Supplied directly for industrial procurement and site requirements</span>
+            </li>
+          </ul>
+
+          <div class="product-info-card">
+            <div class="product-info-card-header">Product Information</div>
+            <div class="product-info-rows">
+              <div class="product-info-row">
+                <span class="product-info-label">Product</span>
+                <span class="product-info-val">Industrial PVC Sheets</span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Applications</span>
+                <span class="product-info-val">Floor protection, moisture lining &amp; site partitions</span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Pricing</span>
+                <span class="product-info-val"><span class="price-pill">Price on Request</span></span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Specifications</span>
+                <span class="product-info-val">Contact our team for dimensions, specifications, and availability.</span>
+              </div>
+            </div>
           </div>
 
           <div class="service-cta-row">
-            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates,%20I%20would%20like%20to%20request%20a%20volume%20quote%20for%20Industrial%20Wooden%20Pallets."
+            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20would%20like%20to%20enquire%20about%20Industrial%20PVC%20Sheets.%20Please%20share%20product%20details%20and%20a%20quotation."
               target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
-                  d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z" />
+                <path
+                  d="M16.56 14.07c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.76 2.69 4.26 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z" />
               </svg>
-              <span>Instant WhatsApp Quote</span>
+              <span>Enquire About PVC Sheets</span>
             </a>
-            <a href="contact.html?service=wooden-pallets" class="btn btn-secondary">Request Bulk Quote</a>
+            <a href="contact.html?service=pvc-sheets" class="btn btn-secondary">Contact for Details</a>
           </div>
-          <p class="product-availability-note">Available in Bulk Lots</p>
         </div>
 
-        <div class="split-media-wrapper">
-          <img src="assets/images/products/wooden-pallets.jpg" alt="Industrial Wooden Pallets" loading="lazy">
-          <div class="split-media-badge split-media-badge--top">
-            <div class="split-media-badge-title">Heavy Duty</div>
-            <div class="split-media-badge-text">4-Way Forklift Entry &middot; Racking Grade</div>
+        <div class="split-media-wrapper product-showcase-media">
+          <img src="assets/images/products/pvc-sheets.jpg" alt="Stacked industrial PVC sheets inside a storage warehouse"
+            loading="lazy">
+          <div class="split-media-badge">
+            <div class="split-media-badge-title">02 / Industrial PVC Sheets</div>
+            <div class="split-media-badge-text">Floor Protection &amp; Moisture Lining</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Product 3: Industrial PVC Sheets (Editorial Showcase) -->
-  <section class="section-spacing bg-white product-section" id="industrial-pvc-sheets"
-    aria-label="Industrial PVC Sheets">
-    <span id="pvc-sheets" class="section-anchor-alias" aria-hidden="true"></span>
+  <!-- Product 03: Industrial Wooden Top Sheets (Image Left, Info Right) -->
+  <section class="section-spacing bg-white product-section" id="wooden-top-sheets"
+    aria-label="Industrial Wooden Top Sheets">
+    <span id="industrial-wooden-top-sheets" class="section-anchor-alias" aria-hidden="true"></span>
     <div class="container">
       <div class="editorial-split-grid">
-        <div class="split-media-wrapper">
-          <img src="assets/images/products/pvc-sheets.jpg" alt="High-Density Industrial PVC Sheets Stack"
-            loading="lazy">
-          <div class="split-media-badge split-media-badge--top">
-            <div class="split-media-badge-title">Chemical &amp; Weather Proof</div>
-            <div class="split-media-badge-text">Industrial Lining &amp; Partition Grade</div>
+        <div class="split-media-wrapper product-showcase-media">
+          <img src="assets/images/products/wooden-top-sheets.jpg"
+            alt="Strapped stack of industrial wooden top sheets on a warehouse pallet" loading="lazy">
+          <div class="split-media-badge">
+            <div class="split-media-badge-title">03 / Industrial Wooden Top Sheets</div>
+            <div class="split-media-badge-text">Pallet Load &amp; Transit Support</div>
           </div>
         </div>
 
         <div>
-          <span class="eyebrow">Cladding &amp; Partitions</span>
-          <h2 class="section-title">High-Density Industrial PVC Sheets</h2>
+          <span class="discipline-kicker">Product 03 &middot; Pallet Stacking &amp; Packaging</span>
+          <h2 class="section-title">Industrial Wooden Top Sheets</h2>
           <p class="intro-paragraph">
-            Resilient, chemical-resistant PVC plain sheets fabricated for wall cladding in corrosive factory
-            environments, clean room partitions, water-resistant ceiling panels, and protective surface lining in
-            chemical and pharmaceutical facilities.
+            Wooden top sheet products for industrial and material handling requirements. Contact our team for available
+            product details and quotation information.
           </p>
 
-          <div class="tech-spec-table-wrapper">
-            <table class="tech-spec-table">
-              <thead>
-                <tr>
-                  <th>Technical Parameter</th>
-                  <th>Standard Specification</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Applications</strong></td>
-                  <td>Factory wall cladding, chemical wash partitions, moisture lining</td>
-                </tr>
-                <tr>
-                  <td><strong>Thickness Options</strong></td>
-                  <td>1.5 mm, 2.0 mm, 3.0 mm, 5.0 mm</td>
-                </tr>
-                <tr>
-                  <td><strong>Chemical Resistance</strong></td>
-                  <td>Resistant to acids, alkalis, industrial solvents, and oils</td>
-                </tr>
-                <tr>
-                  <td><strong>Surface Finish</strong></td>
-                  <td>Smooth hygienic surface / easy to clean &amp; sanitize</td>
-                </tr>
-                <tr>
-                  <td><strong>Fire Rating</strong></td>
-                  <td>Self-extinguishing, flame-retardant industrial grade</td>
-                </tr>
-              </tbody>
-            </table>
+          <ul class="feature-check-list">
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>Protective wooden top sheets fabricated for pallet load distribution</span>
+            </li>
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>Supports cargo strapping and pallet stacking during storage or transit</span>
+            </li>
+            <li class="feature-check-item">
+              <svg class="feature-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+              </svg>
+              <span>Custom sizes and bulk quantities discussed upon enquiry</span>
+            </li>
+          </ul>
+
+          <div class="product-info-card">
+            <div class="product-info-card-header">Product Information</div>
+            <div class="product-info-rows">
+              <div class="product-info-row">
+                <span class="product-info-label">Product</span>
+                <span class="product-info-val">Industrial Wooden Top Sheets</span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Applications</span>
+                <span class="product-info-val">Pallet load distribution, stacking &amp; strapping support</span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Pricing</span>
+                <span class="product-info-val"><span class="price-pill">Price on Request</span></span>
+              </div>
+              <div class="product-info-row">
+                <span class="product-info-label">Specifications</span>
+                <span class="product-info-val">Contact our team for dimensions, specifications, and availability.</span>
+              </div>
+            </div>
           </div>
 
           <div class="service-cta-row">
-            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates,%20I%20would%20like%20to%20request%20a%20volume%20quote%20for%20Industrial%20PVC%20Sheets."
+            <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20would%20like%20to%20enquire%20about%20Industrial%20Wooden%20Top%20Sheets.%20Please%20share%20product%20details%20and%20a%20quotation."
               target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
-                  d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z" />
+                <path
+                  d="M16.56 14.07c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.76 2.69 4.26 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z" />
               </svg>
-              <span>Instant WhatsApp Quote</span>
+              <span>Enquire About Wooden Top Sheets</span>
             </a>
-            <a href="contact.html?service=pvc-sheets" class="btn btn-secondary">Request Bulk Quote</a>
+            <a href="contact.html?service=wooden-top-sheets" class="btn btn-secondary">Contact for Details</a>
           </div>
-          <p class="product-availability-note">Custom Cut Sheets on Request</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Industrial Procurement & Logistics Fleet Strip -->
-  <section class="section-spacing bg-off-white" aria-label="Supply Logistics">
+  <!-- Quick Discovery / Product Range Comparison -->
+  <section class="section-spacing bg-off-white" id="productComparison" aria-label="Explore Our Product Range">
     <div class="container">
-      <div style="text-align: center; max-width: 760px; margin: 0 auto 3rem;">
-        <span class="eyebrow" style="justify-content: center;">Procurement Guarantees</span>
-        <h2 class="section-title">Reliable Industrial Supply Logistics.</h2>
+      <div style="text-align: center; max-width: 760px; margin: 0 auto;">
+        <span class="eyebrow" style="justify-content: center;">At-a-Glance Catalogue</span>
+        <h2 class="section-title">Explore Our Product Range</h2>
         <p class="section-subtitle" style="margin: 0 auto;">
-          Our Silvassa central warehouse maintains active inventory for immediate dispatch across Dadra &amp; Nagar
-          Haveli, Daman, Vapi, and South Gujarat industrial corridors.
+          Compare our three industrial product offerings side by side and proceed directly to product details or enquiry.
         </p>
       </div>
 
-      <div class="workflow-grid">
-        <div class="workflow-card">
+      <div class="product-range-grid">
+        <article class="product-range-card">
+          <div class="product-range-thumb">
+            <img src="assets/images/products/wooden-pallets.jpg" alt="Industrial Wooden Pallets" loading="lazy">
+            <span class="product-badge">Product 01</span>
+          </div>
+          <div class="product-range-body">
+            <h3 class="product-title">Industrial Wooden Pallets</h3>
+            <p class="product-desc">
+              Wooden pallets for industrial storage, material handling and goods transportation requirements.
+            </p>
+            <div class="product-pricing-strip">
+              <span class="price-status">Pricing</span>
+              <span class="price-pill">Price on Request</span>
+            </div>
+            <div class="product-range-actions">
+              <a href="#wooden-pallets" class="btn btn-secondary">View Details</a>
+              <a href="contact.html?service=wooden-pallets" class="btn btn-primary">Enquire Now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-range-card">
+          <div class="product-range-thumb">
+            <img src="assets/images/products/pvc-sheets.jpg" alt="Industrial PVC Sheets" loading="lazy">
+            <span class="product-badge">Product 02</span>
+          </div>
+          <div class="product-range-body">
+            <h3 class="product-title">Industrial PVC Sheets</h3>
+            <p class="product-desc">
+              PVC sheet products for industrial floor protection, moisture lining and partition requirements.
+            </p>
+            <div class="product-pricing-strip">
+              <span class="price-status">Pricing</span>
+              <span class="price-pill">Price on Request</span>
+            </div>
+            <div class="product-range-actions">
+              <a href="#pvc-sheets" class="btn btn-secondary">View Details</a>
+              <a href="contact.html?service=pvc-sheets" class="btn btn-primary">Enquire Now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-range-card">
+          <div class="product-range-thumb">
+            <img src="assets/images/products/wooden-top-sheets.jpg" alt="Industrial Wooden Top Sheets" loading="lazy">
+            <span class="product-badge">Product 03</span>
+          </div>
+          <div class="product-range-body">
+            <h3 class="product-title">Industrial Wooden Top Sheets</h3>
+            <p class="product-desc">
+              Wooden top sheet products fabricated for pallet load distribution, stacking and cargo strapping support.
+            </p>
+            <div class="product-pricing-strip">
+              <span class="price-status">Pricing</span>
+              <span class="price-pill">Price on Request</span>
+            </div>
+            <div class="product-range-actions">
+              <a href="#wooden-top-sheets" class="btn btn-secondary">View Details</a>
+              <a href="contact.html?service=wooden-top-sheets" class="btn btn-primary">Enquire Now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supply Enquiry Process -->
+  <section class="section-spacing bg-white" id="enquiryProcess" aria-label="Product Supply Enquiry Process">
+    <div class="container">
+      <div style="text-align: center; max-width: 760px; margin: 0 auto;">
+        <span class="eyebrow" style="justify-content: center;">Simple Enquiry Flow</span>
+        <h2 class="section-title">Need Product Details or a Quotation?</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">
+          Follow these three simple steps to share your requirement and connect directly with our team.
+        </p>
+      </div>
+
+      <div class="enquiry-process-grid">
+        <div class="workflow-card enquiry-step-card">
           <svg class="workflow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <polyline points="12 7 12 12 15.5 14" />
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
           </svg>
           <div class="workflow-num">01</div>
-          <h3 class="workflow-title">Immediate Dispatch</h3>
+          <h3 class="workflow-title">01 &mdash; Select Your Product</h3>
           <p class="workflow-text">
-            Active buffer stock of wooden top sheets and standard pallets ready for same-day or next-day truckload
-            delivery.
+            Choose the industrial material you are interested in.
           </p>
         </div>
 
-        <div class="workflow-card">
+        <div class="workflow-card enquiry-step-card">
           <svg class="workflow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z" />
-            <path d="M6 6v4M10 6v2M14 6v4M18 6v2" />
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
           </svg>
           <div class="workflow-num">02</div>
-          <h3 class="workflow-title">Custom Dimensioning</h3>
+          <h3 class="workflow-title">02 &mdash; Share Your Requirement</h3>
           <p class="workflow-text">
-            Precision automated cutting to match exact machinery footprints, reel diameters, and specialized warehouse
-            shelving.
+            Tell our team what product information or quotation you need.
           </p>
         </div>
 
-        <div class="workflow-card">
+        <div class="workflow-card enquiry-step-card">
           <svg class="workflow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-            <line x1="7" y1="7" x2="7.01" y2="7" />
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
           </svg>
           <div class="workflow-num">03</div>
-          <h3 class="workflow-title">Volume Pricing</h3>
+          <h3 class="workflow-title">03 &mdash; Discuss the Details</h3>
           <p class="workflow-text">
-            Tiered contract pricing for manufacturing plants with recurring monthly or quarterly material supply
-            agreements.
-          </p>
-        </div>
-
-        <div class="workflow-card">
-          <svg class="workflow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="1" y="3" width="15" height="13" rx="1" />
-            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-            <circle cx="5.5" cy="18.5" r="2.5" />
-            <circle cx="18.5" cy="18.5" r="2.5" />
-          </svg>
-          <div class="workflow-num">04</div>
-          <h3 class="workflow-title">Direct Plant Drop</h3>
-          <p class="workflow-text">
-            Coordinated freight delivery directly to your factory unloading bay with verified delivery challans and GST
-            invoices.
+            Connect with our team to discuss specifications, pricing and availability.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA Banner -->
-  <section class="cta-banner" aria-label="CTA Banner">
+  <!-- Bulk Quotation Banner -->
+  <section class="cta-banner cta-banner--blueprint" id="bulk-quotation" aria-label="Bulk Material Quotation">
     <div class="container cta-banner-content">
-      <span class="eyebrow light" style="justify-content: center;">Procurement Desk</span>
-      <h2 class="cta-banner-title">Need Industrial Materials Supplied?</h2>
+      <span class="eyebrow light" style="justify-content: center;">Industrial Procurement Desk</span>
+      <h2 class="cta-banner-title">Looking for Industrial Material Supply?</h2>
       <p class="cta-banner-desc">
-        Contact us today via WhatsApp or phone to receive tailored quotes based on your required quantity and delivery
-        schedule.
+        Share your product and quantity requirements with our team to discuss available options and request a quotation.
       </p>
       <div class="cta-banner-actions">
-        <a href="https://wa.me/918347558889" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+        <a href="contact.html" class="btn btn-champagne">Request a Bulk Quote</a>
+        <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20would%20like%20to%20discuss%20a%20bulk%20industrial%20material%20requirement.%20Please%20contact%20me%20to%20discuss%20product%20details%20and%20a%20quotation."
+          target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
-              d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z" />
+            <path
+              d="M16.56 14.07c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.76 2.69 4.26 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z" />
           </svg>
-          <span>WhatsApp Quick Quote</span>
+          <span>WhatsApp Our Team</span>
         </a>
-        <a href="contact.html" class="btn btn-outline-white">Visit Contact Page</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Enquiry FAQ Accordion -->
+  <section class="section-spacing bg-off-white" id="productFaq" aria-label="Product Enquiry Frequently Asked Questions">
+    <div class="container">
+      <div style="text-align: center; max-width: 760px; margin: 0 auto;">
+        <span class="eyebrow" style="justify-content: center;">Product Enquiries</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">
+          Answers to common questions about pricing, specifications and requesting industrial material quotations.
+        </p>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item active">
+          <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-ans-1" id="faq-btn-1">
+            <span>How can I request product pricing?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="faq-body" id="faq-ans-1" role="region" aria-labelledby="faq-btn-1">
+            <p class="faq-text">
+              Pricing is available on request. Contact our team with your product requirements to discuss a quotation.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" id="faq-btn-2">
+            <span>Can I enquire about product specifications?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="faq-body" id="faq-ans-2" role="region" aria-labelledby="faq-btn-2">
+            <p class="faq-text">
+              Yes. Contact our team to discuss the product information and specifications relevant to your requirement.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" id="faq-btn-3">
+            <span>How can I enquire about bulk requirements?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="faq-body" id="faq-ans-3" role="region" aria-labelledby="faq-btn-3">
+            <p class="faq-text">
+              Use the bulk quotation enquiry option or contact our team directly through WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" id="faq-btn-4">
+            <span>How can I contact Sakshi &amp; Associates?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="faq-body" id="faq-ans-4" role="region" aria-labelledby="faq-btn-4">
+            <p class="faq-text">
+              You can use the website contact page or the official WhatsApp enquiry option.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
