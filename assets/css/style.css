@@ -2195,15 +2195,17 @@ select {
   opacity: 0.42;
 }
 
-/* Services, Products & Contact Hero Right-Side Architectural Fade */
+/* Services, Products, Gallery & Contact Hero Right-Side Architectural Fade */
 .page-hero--services,
 .page-hero--products,
+.page-hero--gallery,
 .page-hero--contact {
   background-color: #1E242B;
 }
 
 .page-hero--services .page-hero-bg,
-.page-hero--products .page-hero-bg {
+.page-hero--products .page-hero-bg,
+.page-hero--gallery .page-hero-bg {
   background-position: right center;
   background-size: cover;
   opacity: 0.78;
@@ -2219,6 +2221,7 @@ select {
 
 .page-hero--services .page-hero-overlay,
 .page-hero--products .page-hero-overlay,
+.page-hero--gallery .page-hero-overlay,
 .page-hero--contact .page-hero-overlay {
   background: linear-gradient(90deg, #1E242B 45%, rgba(30, 36, 43, 0.35) 100%);
 }
@@ -3212,7 +3215,7 @@ select {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
   padding: 2rem;
 }
 
@@ -3220,6 +3223,7 @@ select {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
 }
 
 .lightbox-dialog {
@@ -3815,6 +3819,7 @@ select {
 
   .page-hero--services .page-hero-bg,
   .page-hero--products .page-hero-bg,
+  .page-hero--gallery .page-hero-bg,
   .page-hero--contact .page-hero-bg {
     background-position: center;
     opacity: 0.45;
@@ -3822,6 +3827,7 @@ select {
 
   .page-hero--services .page-hero-overlay,
   .page-hero--products .page-hero-overlay,
+  .page-hero--gallery .page-hero-overlay,
   .page-hero--contact .page-hero-overlay {
     background: linear-gradient(180deg, rgba(30, 36, 43, 0.88) 0%, rgba(30, 36, 43, 0.94) 100%);
   }
@@ -3936,6 +3942,7 @@ select {
   .product-range-card,
   .enquiry-step-card,
   .page-hero--products .page-hero-content,
+  .page-hero--gallery .page-hero-content,
   .faq-icon,
   .faq-body {
     transition: none !important;
@@ -5580,5 +5587,309 @@ select {
   .product-range-actions {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* ==========================================================================
+   GALLERY PAGE UPGRADE: ASYMMETRIC EDITORIAL PORTFOLIO, COUNTERS & REEL PREVIEWS
+   ========================================================================== */
+.page-hero--gallery .page-hero-content {
+  animation: productsHeroEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#galleryShowcase {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.gallery-intro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.gallery-intro-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.gallery-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  background-color: var(--color-off-white);
+  border: 1px solid var(--color-border-light);
+  border-left: 2px solid var(--color-champagne-gold);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-midnight-navy);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gallery-intro-hint {
+  font-size: 0.8125rem;
+  color: var(--color-medium-grey);
+}
+
+.gallery-empty-state {
+  display: none;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background-color: var(--color-off-white);
+  border: 1px dashed var(--color-border-light);
+  border-radius: 4px;
+  color: var(--color-medium-grey);
+  margin-top: 1.5rem;
+}
+
+.gallery-empty-state.visible {
+  display: block;
+}
+
+/* Curated Asymmetric Portfolio Grid */
+.gallery-grid--editorial .gallery-item {
+  height: 100%;
+  min-height: 250px;
+}
+
+.gallery-item--pos-top img {
+  object-position: center 20%;
+}
+
+.gallery-item--pos-mid img {
+  object-position: center 35%;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
+  transform: scale(1.04);
+}
+
+@media (min-width: 1025px) {
+  .gallery-grid--editorial:not(.is-filtered) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 135px;
+    grid-auto-flow: dense;
+    gap: 1.25rem;
+  }
+
+  .gallery-grid--editorial:not(.is-filtered) .gallery-item--tall {
+    grid-column: span 4;
+    grid-row: span 3;
+  }
+
+  .gallery-grid--editorial:not(.is-filtered) .gallery-item--panoramic {
+    grid-column: span 8;
+    grid-row: span 3;
+  }
+
+  .gallery-grid--editorial:not(.is-filtered) .gallery-item--half-short {
+    grid-column: span 6;
+    grid-row: span 2;
+  }
+
+  .gallery-grid--editorial:not(.is-filtered) .gallery-item--half-tall {
+    grid-column: span 6;
+    grid-row: span 4;
+  }
+
+  .gallery-grid--editorial:not(.is-filtered) .gallery-item--md-5 {
+    grid-column: span 5;
+    grid-row: span 3;
+  }
+
+  .gallery-grid--editorial:not(.is-filtered) .gallery-item--lg-7 {
+    grid-column: span 7;
+    grid-row: span 3;
+  }
+
+  .gallery-grid--editorial.is-filtered {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-auto-rows: 320px;
+    gap: 1.35rem;
+  }
+
+  .gallery-grid--editorial.is-filtered .gallery-item:only-child {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .gallery-grid--editorial {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 1.25rem;
+  }
+
+  .gallery-grid--editorial .gallery-item {
+    height: 290px;
+    min-height: 0;
+  }
+
+  .gallery-grid--editorial:not(.is-filtered) .gallery-item:first-child {
+    grid-column: 1 / -1;
+    height: 400px;
+  }
+}
+
+@media (max-width: 767px) {
+  .gallery-grid--editorial {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .gallery-grid--editorial .gallery-item {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-grid--editorial .gallery-item--tall {
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery-caption {
+    transform: translateY(0);
+    opacity: 1;
+    padding: 1.5rem 1.15rem 1rem;
+  }
+}
+
+/* Reworked Engineering Approach Cards Iconography */
+.quality-principle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.quality-principle-header .quality-principle-index {
+  margin-bottom: 0;
+}
+
+.quality-principle-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-champagne-dark);
+  flex-shrink: 0;
+}
+
+/* 9:16-Proportioned Official Instagram Reel Previews on Gallery Page */
+.gallery-reels-showcase {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.gallery-reel-preview-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  background-color: #16181A;
+  overflow: hidden;
+}
+
+.gallery-reel-preview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-reel-card:hover .gallery-reel-preview-thumb img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 1024px) {
+  .gallery-reels-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .gallery-reels-showcase {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(248px, 76vw);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.75rem;
+    scrollbar-width: thin;
+  }
+}
+
+/* Lightbox Counter & Safe Viewport Controls */
+.lightbox-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-champagne-light);
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(208, 163, 108, 0.45);
+  border-radius: 3px;
+  background-color: rgba(23, 43, 58, 0.7);
+}
+
+@media (max-width: 1180px) {
+  .lightbox-nav-btn.prev {
+    left: 0.75rem;
+  }
+
+  .lightbox-nav-btn.next {
+    right: 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .lightbox-dialog {
+    padding-top: 2.5rem;
+  }
+
+  .lightbox-btn-close {
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+  }
+
+  .lightbox-nav-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-reel-preview-thumb img {
+    transition: none !important;
+    transform: none !important;
   }
 }

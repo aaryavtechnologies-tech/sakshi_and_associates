@@ -225,7 +225,7 @@
   </aside>
 
   <!-- Page Hero -->
-  <section class="page-hero" aria-label="Gallery Page Hero">
+  <section class="page-hero page-hero--gallery" aria-label="Gallery Page Hero">
     <div class="page-hero-overlay"></div>
     <div class="page-hero-bg" style="background-image: url('assets/images/construction/site-work-4.jpeg');"></div>
     <div class="container">
@@ -233,41 +233,56 @@
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
           <a href="index.html">Home</a> &rsaquo; <span>Project Gallery</span>
         </nav>
-        <span class="eyebrow" style="color: var(--color-champagne-light); margin-bottom: 0.5rem;">Visual Archive</span>
-        <h1 class="page-hero-title">Civil &amp; Industrial Project Gallery</h1>
+        <span class="eyebrow" style="color: var(--color-champagne-light); margin-bottom: 0.5rem;">Visual Project Archive</span>
+        <h1 class="page-hero-title">Engineering in Action. Progress on the Ground.</h1>
         <p class="page-hero-lead">
-          Verified on-site construction progress, structural foundations, road networks, and machinery operations.
+          Explore construction activities, structural work, industrial facilities and civil engineering operations
+          through our visual project archive.
         </p>
+        <div class="service-cta-row">
+          <a href="#galleryShowcase" class="btn btn-champagne">
+            <span>Explore Project Gallery</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg>
+          </a>
+          <a href="contact.html" class="btn btn-outline-white">Discuss Your Project</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Gallery Section -->
-  <section class="section-spacing bg-white" aria-label="Project Visual Archive">
+  <!-- Gallery Introduction, Filters & Asymmetric Construction Portfolio -->
+  <section class="section-spacing bg-white" id="galleryShowcase" aria-label="Project Visual Archive">
     <div class="container">
-      <div
-        style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem;">
-        <div>
+      <div class="gallery-intro-header">
+        <div style="max-width: 640px;">
           <span class="eyebrow">On-Site Documentation</span>
-          <h2 class="section-title">Field Execution Archive</h2>
-          <p class="section-subtitle">
-            Click any photograph to inspect high-resolution structural details in the full-screen engineering lightbox.
+          <h2 class="section-title">A Closer Look at Construction &amp; Execution</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">
+            A visual collection of construction activities, structural work and civil engineering operations
+            represented in our project archive.
           </p>
+          <div class="gallery-intro-meta">
+            <span class="gallery-count-pill" id="galleryTotalBadge">9 Photographs Archived</span>
+            <span class="gallery-intro-hint">Select any photograph to inspect full details in the lightbox.</span>
+          </div>
         </div>
 
-        <!-- Filter Bar -->
-        <div class="gallery-filter-bar" style="margin-bottom: 0;">
-          <button class="filter-btn active" data-filter="all">All Works (9)</button>
-          <button class="filter-btn" data-filter="industrial">Industrial Sheds</button>
-          <button class="filter-btn" data-filter="infrastructure">Infrastructure &amp; Roads</button>
-          <button class="filter-btn" data-filter="civil">Foundations &amp; Civil</button>
+        <!-- Filter Bar (Dynamic counts populated from actual gallery items) -->
+        <div class="gallery-filter-bar" role="group" aria-label="Filter gallery photographs by category" style="margin-bottom: 0;">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Works</button>
+          <button type="button" class="filter-btn" data-filter="industrial" aria-pressed="false">Industrial Sheds</button>
+          <button type="button" class="filter-btn" data-filter="infrastructure" aria-pressed="false">Infrastructure &amp; Roads</button>
+          <button type="button" class="filter-btn" data-filter="civil" aria-pressed="false">Foundations &amp; Civil</button>
         </div>
       </div>
 
-      <!-- Gallery Grid -->
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- Item 1 -->
-        <div class="gallery-item" data-category="industrial civil" tabindex="0" role="button"
+      <!-- Curated Asymmetric Editorial Grid -->
+      <div class="gallery-grid gallery-grid--editorial" id="galleryGrid">
+        <!-- Item 01 -->
+        <div class="gallery-item gallery-item--tall" data-category="industrial civil" tabindex="0" role="button"
           aria-label="Inspect Heavy Industrial RCC Superstructure &amp; Factory Floor"
           data-lightbox-src="assets/images/construction/site-work-6.jpeg"
           data-lightbox-title="Heavy Industrial RCC Superstructure &amp; Factory Floor"
@@ -289,8 +304,8 @@
           </div>
         </div>
 
-        <!-- Item 2 -->
-        <div class="gallery-item" data-category="industrial" tabindex="0" role="button"
+        <!-- Item 02 -->
+        <div class="gallery-item gallery-item--panoramic" data-category="industrial" tabindex="0" role="button"
           aria-label="Inspect Turnkey Factory Shed &amp; Structural PEB Rafters"
           data-lightbox-src="assets/images/construction/site-work-4.jpeg"
           data-lightbox-title="Turnkey Factory Shed &amp; Structural PEB Rafters"
@@ -312,8 +327,8 @@
           </div>
         </div>
 
-        <!-- Item 3 -->
-        <div class="gallery-item" data-category="civil" tabindex="0" role="button"
+        <!-- Item 03 -->
+        <div class="gallery-item gallery-item--half-short" data-category="civil" tabindex="0" role="button"
           aria-label="Inspect Multi-Story RCC Frame &amp; Slab Construction"
           data-lightbox-src="assets/images/construction/road-grading.webp"
           data-lightbox-title="Multi-Story RCC Frame &amp; Slab Construction"
@@ -335,8 +350,8 @@
           </div>
         </div>
 
-        <!-- Item 4 -->
-        <div class="gallery-item" data-category="civil" tabindex="0" role="button"
+        <!-- Item 04 -->
+        <div class="gallery-item gallery-item--half-tall" data-category="civil" tabindex="0" role="button"
           aria-label="Inspect Commercial Facility Execution &amp; Night Elevation"
           data-lightbox-src="assets/images/construction/site-work-2.jpeg"
           data-lightbox-title="Commercial Facility Execution &amp; Night Elevation"
@@ -358,9 +373,9 @@
           </div>
         </div>
 
-        <!-- Item 5 -->
-        <div class="gallery-item" data-category="industrial" tabindex="0" role="button"
-          aria-label="Inspect Structural Steel Welding &amp; Fabrication"
+        <!-- Item 05 -->
+        <div class="gallery-item gallery-item--half-short gallery-item--pos-top" data-category="industrial" tabindex="0"
+          role="button" aria-label="Inspect Structural Steel Welding &amp; Fabrication"
           data-lightbox-src="assets/images/construction/foundation-work.webp"
           data-lightbox-title="Structural Steel Welding &amp; Fabrication"
           data-lightbox-category="Industrial Sheds">
@@ -381,8 +396,8 @@
           </div>
         </div>
 
-        <!-- Item 6 -->
-        <div class="gallery-item" data-category="civil" tabindex="0" role="button"
+        <!-- Item 06 -->
+        <div class="gallery-item gallery-item--md-5" data-category="civil" tabindex="0" role="button"
           aria-label="Inspect Commercial &amp; Institutional Building Elevation"
           data-lightbox-src="assets/images/construction/site-work-3.jpeg"
           data-lightbox-title="Commercial &amp; Institutional Building Elevation"
@@ -404,8 +419,8 @@
           </div>
         </div>
 
-        <!-- Item 7 -->
-        <div class="gallery-item" data-category="infrastructure" tabindex="0" role="button"
+        <!-- Item 07 -->
+        <div class="gallery-item gallery-item--lg-7" data-category="infrastructure" tabindex="0" role="button"
           aria-label="Inspect Heavy Civil Excavation &amp; Earthmoving Fleet"
           data-lightbox-src="assets/images/machinery/machinery-equipment.jpg"
           data-lightbox-title="Heavy Civil Excavation &amp; Earthmoving Fleet"
@@ -427,9 +442,9 @@
           </div>
         </div>
 
-        <!-- Item 8 -->
-        <div class="gallery-item" data-category="industrial" tabindex="0" role="button"
-          aria-label="Inspect Industrial Site Operations &amp; Facility Work"
+        <!-- Item 08 -->
+        <div class="gallery-item gallery-item--md-5 gallery-item--pos-top" data-category="industrial" tabindex="0"
+          role="button" aria-label="Inspect Industrial Site Operations &amp; Facility Work"
           data-lightbox-src="assets/images/construction/residential-complex.webp"
           data-lightbox-title="Industrial Site Operations &amp; Facility Work"
           data-lightbox-category="Industrial Sheds">
@@ -450,9 +465,9 @@
           </div>
         </div>
 
-        <!-- Item 9 -->
-        <div class="gallery-item" data-category="civil" tabindex="0" role="button"
-          aria-label="Inspect On-Site Concrete Mixing &amp; Civil Field Execution"
+        <!-- Item 09 -->
+        <div class="gallery-item gallery-item--lg-7 gallery-item--pos-mid" data-category="civil" tabindex="0"
+          role="button" aria-label="Inspect On-Site Concrete Mixing &amp; Civil Field Execution"
           data-lightbox-src="assets/images/construction/site-work-1.jpeg"
           data-lightbox-title="On-Site Concrete Mixing &amp; Civil Field Execution"
           data-lightbox-category="Foundations &amp; Civil">
@@ -473,61 +488,87 @@
           </div>
         </div>
       </div>
+
+      <div class="gallery-empty-state" id="galleryEmptyState" aria-live="polite">
+        No photographs are currently archived under this category. Select <strong>All Works</strong> to explore the full gallery.
+      </div>
     </div>
   </section>
 
-  <!-- Engineering Quality Principles Strip -->
-  <section class="section-spacing bg-off-white" aria-label="Engineering Quality Standards">
+  <!-- Engineering Quality & Execution Approach -->
+  <section class="section-spacing bg-off-white" aria-label="Engineering Quality and Execution Approach">
     <div class="container">
       <div class="section-header-flex">
         <div class="section-header-left">
-          <span class="eyebrow">Quality Standards</span>
-          <h2 class="section-title">Engineering Integrity on Every Site</h2>
+          <span class="eyebrow">Quality &amp; Execution Approach</span>
+          <h2 class="section-title">Engineering Discipline at Every Stage</h2>
         </div>
         <p class="section-subtitle">
-          Every industrial shed, RCC frame, and road work shown above follows disciplined civil supervision and material verification.
+          Structured construction planning, attention to material selection, and coordinated supervision guiding our civil and industrial activities.
         </p>
       </div>
 
       <div class="quality-principles-grid">
         <div class="quality-principle-card">
-          <span class="quality-principle-index">01 / DESIGN</span>
-          <h3 class="quality-principle-title">Code-Compliant Structural Work</h3>
+          <div class="quality-principle-header">
+            <span class="quality-principle-index">01 / DESIGN &amp; PLANNING</span>
+            <svg class="quality-principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </div>
+          <h3 class="quality-principle-title">01 &mdash; Design &amp; Planning</h3>
           <p class="quality-principle-text">
-            Reinforcement detailing, formwork alignment, and load-bearing spans executed in strict accordance with structural drawings and standard civil codes.
+            Construction planning, structural coordination and attention to project requirements.
           </p>
         </div>
 
         <div class="quality-principle-card">
-          <span class="quality-principle-index">02 / MATERIALS</span>
-          <h3 class="quality-principle-title">Concrete &amp; Steel Verification</h3>
+          <div class="quality-principle-header">
+            <span class="quality-principle-index">02 / MATERIALS &amp; QUALITY</span>
+            <svg class="quality-principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 12 12 17 22 12" />
+              <polyline points="2 17 12 22 22 17" />
+            </svg>
+          </div>
+          <h3 class="quality-principle-title">02 &mdash; Materials &amp; Quality Considerations</h3>
           <p class="quality-principle-text">
-            Consistent concrete mix control, aggregate grading, and structural steel inspection prior to every foundation and roof pour.
+            Attention to material selection and quality considerations throughout relevant construction activities.
           </p>
         </div>
 
         <div class="quality-principle-card">
-          <span class="quality-principle-index">03 / SUPERVISION</span>
-          <h3 class="quality-principle-title">Direct Civil Engineer Oversight</h3>
+          <div class="quality-principle-header">
+            <span class="quality-principle-index">03 / COORDINATION</span>
+            <svg class="quality-principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <h3 class="quality-principle-title">03 &mdash; Site Coordination &amp; Supervision</h3>
           <p class="quality-principle-text">
-            Dedicated site engineers oversee daily grading, curing, welding, and safety compliance through turnkey project handover.
+            On-site coordination and supervision according to project requirements and agreed scope.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Instagram Progress Section -->
-  <section class="section-spacing bg-white" aria-label="Instagram Field Progress">
+  <!-- Official Instagram Field Updates Section -->
+  <section class="section-spacing bg-white" id="instagramUpdates" aria-label="Instagram Field Progress">
     <div class="container">
       <div class="section-header-flex">
         <div class="section-header-left">
           <span class="eyebrow">Field Updates</span>
-          <h2 class="section-title">See Active Progress on Instagram.</h2>
+          <h2 class="section-title">See Construction Progress Beyond the Gallery.</h2>
         </div>
         <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;">
           <p class="section-subtitle" style="margin: 0;">
-            Browse site walkthroughs, formwork setups, and civil construction reels shared on our official channel.
+            Explore site walkthroughs, construction activities and project updates shared through our official Instagram channel.
           </p>
           <a href="https://www.instagram.com/sakshi_and_associates/" target="_blank" rel="noopener noreferrer"
             class="btn btn-primary">
@@ -540,62 +581,86 @@
         </div>
       </div>
 
-      <div class="gallery-reels-grid">
+      <div class="gallery-reels-showcase">
         <!-- Reel 1 -->
-        <article class="gallery-reel-card">
-          <div class="gallery-reel-frame">
-            <iframe src="https://www.instagram.com/reel/DRjhpqYivoV/embed/" title="Sakshi &amp; Associates Site Progress Reel 1"
-              loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              allowfullscreen></iframe>
+        <a href="https://www.instagram.com/reel/DRjhpqYivoV/" target="_blank" rel="noopener noreferrer"
+          class="gallery-reel-card blueprint-reel-card" aria-label="Watch Site Progress Reel 1 on Instagram">
+          <div class="gallery-reel-preview-thumb">
+            <img src="assets/images/construction/site-work-4.jpeg"
+              alt="Industrial factory shed PEB steel roof structure preview" loading="lazy">
+            <div class="blueprint-reel-overlay">
+              <span class="blueprint-play-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
+            </div>
           </div>
           <div class="gallery-reel-footer">
-            <span class="gallery-reel-label">Site Execution</span>
-            <a href="https://www.instagram.com/reel/DRjhpqYivoV/" target="_blank" rel="noopener noreferrer"
-              class="gallery-reel-link">View on Instagram &rarr;</a>
+            <span class="gallery-reel-label">Industrial Frame</span>
+            <span class="gallery-reel-link">Watch on Instagram &rarr;</span>
           </div>
-        </article>
+        </a>
 
         <!-- Reel 2 -->
-        <article class="gallery-reel-card">
-          <div class="gallery-reel-frame">
-            <iframe src="https://www.instagram.com/reel/DQJWxHeCkBL/embed/" title="Sakshi &amp; Associates Site Progress Reel 2"
-              loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              allowfullscreen></iframe>
+        <a href="https://www.instagram.com/reel/DQJWxHeCkBL/" target="_blank" rel="noopener noreferrer"
+          class="gallery-reel-card blueprint-reel-card" aria-label="Watch Site Progress Reel 2 on Instagram">
+          <div class="gallery-reel-preview-thumb">
+            <img src="assets/images/construction/site-work-1.jpeg"
+              alt="On-site concrete mixing crew and machinery preview" loading="lazy">
+            <div class="blueprint-reel-overlay">
+              <span class="blueprint-play-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
+            </div>
           </div>
           <div class="gallery-reel-footer">
-            <span class="gallery-reel-label">Field Inspection</span>
-            <a href="https://www.instagram.com/reel/DQJWxHeCkBL/" target="_blank" rel="noopener noreferrer"
-              class="gallery-reel-link">View on Instagram &rarr;</a>
+            <span class="gallery-reel-label">Field Execution</span>
+            <span class="gallery-reel-link">Watch on Instagram &rarr;</span>
           </div>
-        </article>
+        </a>
 
         <!-- Reel 3 -->
-        <article class="gallery-reel-card">
-          <div class="gallery-reel-frame">
-            <iframe src="https://www.instagram.com/reel/DN0wRBgXsCK/embed/" title="Sakshi &amp; Associates Site Progress Reel 3"
-              loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              allowfullscreen></iframe>
+        <a href="https://www.instagram.com/reel/DN0wRBgXsCK/" target="_blank" rel="noopener noreferrer"
+          class="gallery-reel-card blueprint-reel-card" aria-label="Watch Site Progress Reel 3 on Instagram">
+          <div class="gallery-reel-preview-thumb">
+            <img src="assets/images/reels/reel-2.jpg"
+              alt="Structural rebar and concrete slab operations preview" loading="lazy">
+            <div class="blueprint-reel-overlay">
+              <span class="blueprint-play-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
+            </div>
           </div>
           <div class="gallery-reel-footer">
-            <span class="gallery-reel-label">Structural Pour</span>
-            <a href="https://www.instagram.com/reel/DN0wRBgXsCK/" target="_blank" rel="noopener noreferrer"
-              class="gallery-reel-link">View on Instagram &rarr;</a>
+            <span class="gallery-reel-label">Structural Work</span>
+            <span class="gallery-reel-link">Watch on Instagram &rarr;</span>
           </div>
-        </article>
+        </a>
 
         <!-- Reel 4 -->
-        <article class="gallery-reel-card">
-          <div class="gallery-reel-frame">
-            <iframe src="https://www.instagram.com/reel/DMidGGjKOe3/embed/" title="Sakshi &amp; Associates Site Progress Reel 4"
-              loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              allowfullscreen></iframe>
+        <a href="https://www.instagram.com/reel/DMidGGjKOe3/" target="_blank" rel="noopener noreferrer"
+          class="gallery-reel-card blueprint-reel-card" aria-label="Watch Site Progress Reel 4 on Instagram">
+          <div class="gallery-reel-preview-thumb">
+            <img src="assets/images/construction/site-work-6.jpeg"
+              alt="Industrial RCC columns and factory superstructure preview" loading="lazy">
+            <div class="blueprint-reel-overlay">
+              <span class="blueprint-play-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
+            </div>
           </div>
           <div class="gallery-reel-footer">
-            <span class="gallery-reel-label">Civil Engineering</span>
-            <a href="https://www.instagram.com/reel/DMidGGjKOe3/" target="_blank" rel="noopener noreferrer"
-              class="gallery-reel-link">View on Instagram &rarr;</a>
+            <span class="gallery-reel-label">Site Walkthrough</span>
+            <span class="gallery-reel-link">Watch on Instagram &rarr;</span>
           </div>
-        </article>
+        </a>
       </div>
     </div>
   </section>
@@ -603,39 +668,47 @@
   <!-- Interactive Lightbox Modal Structure -->
   <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Project Visual Lightbox">
     <div class="lightbox-dialog">
-      <button class="lightbox-btn-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
-      <button class="lightbox-nav-btn prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
-      <button class="lightbox-nav-btn next" id="lightboxNext" aria-label="Next image">&#10095;</button>
+      <button type="button" class="lightbox-btn-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+      <button type="button" class="lightbox-nav-btn prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
+      <button type="button" class="lightbox-nav-btn next" id="lightboxNext" aria-label="Next image">&#10095;</button>
 
       <div class="lightbox-image-container">
-        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="lightbox-image" id="lightboxImage">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+          class="lightbox-image" id="lightboxImage">
       </div>
 
       <div class="lightbox-caption-bar">
         <div>
-          <span class="lightbox-category" id="lightboxCategory">Civil Engineering</span>
+          <span class="lightbox-category" id="lightboxCategory">Industrial Sheds</span>
           <div class="lightbox-title" id="lightboxTitle">Project Activity</div>
         </div>
-        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: rgba(255,255,255,0.7);">
-          Sakshi &amp; Associates &middot; Silvassa
+        <div class="lightbox-meta-right">
+          <div class="lightbox-counter" id="lightboxCounter" aria-live="polite">01 / 09</div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: rgba(255,255,255,0.7);">
+            Sakshi &amp; Associates &middot; Silvassa
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- CTA Banner -->
-  <section class="cta-banner" aria-label="CTA Banner">
+  <!-- Final Project Enquiry CTA -->
+  <section class="cta-banner cta-banner--blueprint" aria-label="Final Project Enquiry Call to Action">
     <div class="container cta-banner-content">
-      <span class="eyebrow light" style="justify-content: center;">Consult Our Team</span>
-      <h2 class="cta-banner-title">Ready to Discuss Your Project?</h2>
+      <span class="eyebrow light" style="justify-content: center;">Start a Conversation</span>
+      <h2 class="cta-banner-title">Have a Similar Project in Mind?</h2>
       <p class="cta-banner-desc">
-        Contact our office in Silvassa for site inspections, civil feasibility studies, or BOQ planning.
+        Let's discuss your industrial construction, infrastructure or civil engineering requirements with Sakshi &amp; Associates.
       </p>
       <div class="cta-banner-actions">
-        <a href="contact.html" class="btn btn-champagne">Contact Us</a>
-        <a href="https://wa.me/918347558889" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        <a href="contact.html" class="btn btn-champagne">Discuss Your Project</a>
+        <a href="https://wa.me/918347558889?text=Hello%20Sakshi%20%26%20Associates%2C%20I%20viewed%20your%20project%20gallery%20and%20would%20like%20to%20discuss%20a%20construction%20requirement.%20Please%20share%20more%20information."
+          target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+            <path
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z" />
+            <path
+              d="M16.56 14.07c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.76 2.69 4.26 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z" />
           </svg>
           <span>WhatsApp Enquiry</span>
         </a>

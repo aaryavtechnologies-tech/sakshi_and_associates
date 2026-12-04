@@ -897,33 +897,68 @@ function initRequirementSelector() {
  */
 function initGalleryFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryItems = document.querySelectorAll('#galleryGrid .gallery-item, .gallery-item');
-  const gridItems = document.querySelectorAll('.gallery-item');
+  const gridEl = document.getElementById('galleryGrid');
+  const gridItems = document.querySelectorAll('#galleryGrid .gallery-item, .gallery-item');
+  const countBadge = document.getElementById('galleryTotalBadge');
+  const emptyState = document.getElementById('galleryEmptyState');
   if (!filterBtns.length || !gridItems.length) return;
 
-  // Dynamically populate item count labels so filter badges always stay accurate
-  filterBtns.forEach(btn => {
-    const filter = btn.getAttribute('data-filter');
-    const baseLabel = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+  const getCountForFilter = (filter) => {
     let count = 0;
     gridItems.forEach(item => {
       const cats = (item.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
       if (filter === 'all' || cats.includes(filter)) count += 1;
     });
+    return count;
+  };
+
+  // Dynamically populate item count labels so filter badges always stay accurate
+  filterBtns.forEach(btn => {
+    const filter = btn.getAttribute('data-filter');
+    const baseLabel = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+    btn.dataset.baseLabel = baseLabel;
+    const count = getCountForFilter(filter);
     btn.textContent = `${baseLabel} (${count})`;
+    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
   });
+
+  if (countBadge) {
+    const total = gridItems.length;
+    countBadge.textContent = `${total} ${total === 1 ? 'Photograph' : 'Photographs'} Archived`;
+  }
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.getAttribute('data-filter');
-
-      gridItems.forEach(item => {
-        const cats = item.getAttribute('data-category') || '';
-        const matches = filter === 'all' || cats.split(/\s+/).includes(filter);
-        item.style.display = matches ? 'block' : 'none';
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
       });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      const filter = btn.getAttribute('data-filter');
+      if (gridEl) {
+        gridEl.classList.toggle('is-filtered', filter !== 'all');
+      }
+
+      let visibleCount = 0;
+      gridItems.forEach(item => {
+        const cats = (item.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+        const matches = filter === 'all' || cats.includes(filter);
+        item.style.display = matches ? 'block' : 'none';
+        if (matches) visibleCount += 1;
+      });
+
+      if (countBadge) {
+        const label = btn.dataset.baseLabel || 'Works';
+        countBadge.textContent = filter === 'all'
+          ? `${visibleCount} ${visibleCount === 1 ? 'Photograph' : 'Photographs'} Archived`
+          : `Showing ${visibleCount} — ${label}`;
+      }
+
+      if (emptyState) {
+        emptyState.classList.toggle('visible', visibleCount === 0);
+      }
     });
   });
 }
@@ -936,6 +971,8 @@ function initLightbox() {
   const lightboxImg = document.getElementById('lightboxImage');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxCategory = document.getElementById('lightboxCategory');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const imgContainer = lightboxModal?.querySelector('.lightbox-image-container');
   const closeBtn = document.getElementById('lightboxClose');
   const prevBtn = document.getElementById('lightboxPrev');
   const nextBtn = document.getElementById('lightboxNext');
@@ -945,6 +982,7 @@ function initLightbox() {
 
   let visibleItems = [];
   let currentIndex = 0;
+  let lastFocusedEl = null;
 
   function refreshVisibleItems() {
     visibleItems = allItems.filter(el => el.style.display !== 'none');
@@ -963,20 +1001,35 @@ function initLightbox() {
     lightboxImg.alt = title;
     if (lightboxTitle) lightboxTitle.textContent = title;
     if (lightboxCategory) lightboxCategory.textContent = category;
+    if (lightboxCounter) {
+      const curStr = String(currentIndex + 1).padStart(2, '0');
+      const totStr = String(visibleItems.length).padStart(2, '0');
+      lightboxCounter.textContent = `${curStr} / ${totStr}`;
+    }
 
+    const wasActive = lightboxModal.classList.contains('active');
     lightboxModal.classList.add('active');
     document.body.style.overflow = 'hidden';
+    if (!wasActive && closeBtn) {
+      closeBtn.focus();
+    }
   }
 
   function closeLightbox() {
+    if (!lightboxModal.classList.contains('active')) return;
     lightboxModal.classList.remove('active');
     document.body.style.overflow = '';
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   allItems.forEach((item) => {
     item.style.cursor = 'pointer';
     const openFromItem = (e) => {
       e.preventDefault();
+      lastFocusedEl = document.activeElement;
       refreshVisibleItems();
       const idx = visibleItems.indexOf(item);
       showAtIndex(idx >= 0 ? idx : 0);
@@ -992,6 +1045,23 @@ function initLightbox() {
   if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
   if (nextBtn) nextBtn.addEventListener('click', () => showAtIndex(currentIndex + 1));
   if (prevBtn) prevBtn.addEventListener('click', () => showAtIndex(currentIndex - 1));
+
+  if (imgContainer) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    imgContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    imgContainer.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) showAtIndex(currentIndex + 1);
+        else showAtIndex(currentIndex - 1);
+      }
+    }, { passive: true });
+  }
 
   lightboxModal.addEventListener('click', (e) => {
     if (e.target === lightboxModal || e.target.classList.contains('lightbox-dialog')) {
