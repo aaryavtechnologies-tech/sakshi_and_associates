@@ -1,0 +1,18 @@
+# Local scratch scripts, verification captures & standalone preview artifacts
+scratch/
+screenshots/
+preview-*.html
+
+# Environment files & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Caches & OS/Editor metadata
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
