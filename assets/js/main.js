@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initExpertiseSwitcher();
   initEthosTimeline();
   initGroupHistoryTimeline();
+  initServiceExplorers();
+  initExecutionTimeline();
+  initRequirementSelector();
   initGoogleReviewLinkNote();
   initGalleryFilters();
   initLightbox();
@@ -686,6 +689,203 @@ function initGroupHistoryTimeline() {
         card.classList.add('is-active');
       }
     });
+  });
+}
+
+/**
+ * 8F. Services Page Compact Capability Explorers (Within Each Service Section)
+ */
+function initServiceExplorers() {
+  const explorers = document.querySelectorAll('.svc-explorer');
+  if (!explorers.length) return;
+
+  explorers.forEach((explorer) => {
+    const tabs = Array.from(explorer.querySelectorAll('.svc-explorer-tab'));
+    const panel = explorer.querySelector('.svc-explorer-panel');
+    if (!tabs.length || !panel) return;
+
+    const activateTab = (idx) => {
+      tabs.forEach((tab, i) => {
+        const isSelected = i === idx;
+        tab.classList.toggle('active', isSelected);
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      });
+      const detailText = tabs[idx].getAttribute('data-detail');
+      if (detailText) panel.textContent = detailText;
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(idx));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = (idx + 1) % tabs.length;
+          tabs[next].focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = (idx - 1 + tabs.length) % tabs.length;
+          tabs[prev].focus();
+          activateTab(prev);
+        }
+      });
+    });
+  });
+}
+
+/**
+ * 8G. Services Page 5-Stage Execution Approach Timeline
+ */
+function initExecutionTimeline() {
+  const timeline = document.getElementById('executionApproachTimeline');
+  if (!timeline) return;
+
+  const stepBtns = Array.from(timeline.querySelectorAll('.ethos-step-btn'));
+  const progressFill = document.getElementById('execProgressFill');
+  const iconBox = document.getElementById('execDetailIcon');
+  const kickerEl = document.getElementById('execDetailKicker');
+  const titleEl = document.getElementById('execDetailTitle');
+  const descEl = document.getElementById('execDetailDesc');
+
+  const stages = [
+    {
+      kicker: 'Stage 01 / Initial Discussion',
+      title: '01 — Initial Discussion',
+      desc: "Understanding the client's requirements, project objectives and site context before planning begins.",
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+    },
+    {
+      kicker: 'Stage 02 / Site Assessment & Planning',
+      title: '02 — Site Assessment & Planning',
+      desc: 'Reviewing the site requirements and developing the appropriate planning approach for civil execution.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+    },
+    {
+      kicker: 'Stage 03 / BOQ & Coordination',
+      title: '03 — BOQ & Coordination',
+      desc: 'Quantity estimation, BOQ preparation and coordination of project requirements prior to mobilization.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>'
+    },
+    {
+      kicker: 'Stage 04 / Execution & Supervision',
+      title: '04 — Execution & Supervision',
+      desc: 'Civil construction activities and on-site coordination carried out according to project requirements.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>'
+    },
+    {
+      kicker: 'Stage 05 / Review & Handover',
+      title: '05 — Review & Handover',
+      desc: 'Project review and handover activities completed based on the agreed civil scope.',
+      icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+    }
+  ];
+
+  const selectStage = (idx) => {
+    const stage = stages[idx];
+    if (!stage) return;
+
+    stepBtns.forEach((btn, i) => {
+      btn.classList.toggle('active', i === idx);
+      btn.classList.toggle('is-complete', i < idx);
+      btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+
+    if (progressFill) {
+      const pct = (idx / Math.max(1, stages.length - 1)) * 100;
+      progressFill.style.setProperty('--exec-progress', `${pct}%`);
+    }
+    if (iconBox) iconBox.innerHTML = stage.icon;
+    if (kickerEl) kickerEl.textContent = stage.kicker;
+    if (titleEl) titleEl.textContent = stage.title;
+    if (descEl) descEl.textContent = stage.desc;
+  };
+
+  stepBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectStage(idx));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const next = (idx + 1) % stepBtns.length;
+        stepBtns[next].focus();
+        selectStage(next);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prev = (idx - 1 + stepBtns.length) % stepBtns.length;
+        stepBtns[prev].focus();
+        selectStage(prev);
+      }
+    });
+  });
+
+  selectStage(0);
+}
+
+/**
+ * 8H. Services Page "What Are You Planning to Build?" Requirement Selector
+ */
+function initRequirementSelector() {
+  const container = document.getElementById('requirementSelector');
+  if (!container) return;
+
+  const btns = Array.from(container.querySelectorAll('.req-selector-btn'));
+  const titleEl = document.getElementById('reqResultTitle');
+  const descEl = document.getElementById('reqResultDesc');
+  const sectionLink = document.getElementById('reqSectionLink');
+  const contactLink = document.getElementById('reqContactLink');
+  if (!btns.length) return;
+
+  const options = [
+    {
+      title: 'Recommended Capability: 01 — Industrial Construction',
+      desc: 'Covers turnkey civil construction for manufacturing facilities, factory sheds, PEB foundations, heavy machinery beds and industrial utility structures.',
+      sectionHref: '#discipline-01',
+      sectionLabel: 'Inspect Industrial Construction',
+      contactHref: 'contact.html?service=industrial'
+    },
+    {
+      title: 'Recommended Capability: 02 — Infrastructure Development',
+      desc: 'Covers site grading, internal industrial roads, storm-water drainage networks, culverts and civil site development works.',
+      sectionHref: '#discipline-02',
+      sectionLabel: 'Inspect Infrastructure Development',
+      contactHref: 'contact.html?service=infrastructure'
+    },
+    {
+      title: 'Recommended Capability: 03 — Residential Projects',
+      desc: 'Covers RCC frame structures, residential bungalows, multi-unit residential apartments, waterproofing and structural renovations.',
+      sectionHref: '#discipline-03',
+      sectionLabel: 'Inspect Residential Projects',
+      contactHref: 'contact.html?service=residential'
+    },
+    {
+      title: 'Recommended Capability: 04 — Project Management & Consultancy',
+      desc: 'Covers engineering planning, BOQ estimation, vendor coordination, quality assurance and on-site civil supervision.',
+      sectionHref: '#discipline-04',
+      sectionLabel: 'Inspect Consultancy Services',
+      contactHref: 'contact.html?service=consultancy'
+    }
+  ];
+
+  const activateReq = (idx) => {
+    const opt = options[idx];
+    if (!opt) return;
+
+    btns.forEach((b, i) => {
+      const active = i === idx;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    if (titleEl) titleEl.textContent = opt.title;
+    if (descEl) descEl.textContent = opt.desc;
+    if (sectionLink) {
+      sectionLink.setAttribute('href', opt.sectionHref);
+      sectionLink.textContent = opt.sectionLabel;
+    }
+    if (contactLink) contactLink.setAttribute('href', opt.contactHref);
+  };
+
+  btns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateReq(idx));
   });
 }
 
