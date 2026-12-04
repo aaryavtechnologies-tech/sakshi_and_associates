@@ -2191,8 +2191,9 @@ select {
 
 .page-hero--services .page-hero-bg {
   background-position: right center;
+  background-size: cover;
   opacity: 0.78;
-  filter: contrast(1.12) brightness(0.84);
+  filter: contrast(1.08) brightness(0.84);
 }
 
 .page-hero--contact .page-hero-bg {
@@ -2202,10 +2203,7 @@ select {
   filter: contrast(1.08) brightness(0.82);
 }
 
-.page-hero--services .page-hero-overlay {
-  background: linear-gradient(90deg, #1E242B 45%, rgba(30, 36, 43, 0.4) 100%);
-}
-
+.page-hero--services .page-hero-overlay,
 .page-hero--contact .page-hero-overlay {
   background: linear-gradient(90deg, #1E242B 45%, rgba(30, 36, 43, 0.35) 100%);
 }
