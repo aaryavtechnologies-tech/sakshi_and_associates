@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCapabilityExplorer();
   initExpertiseSwitcher();
   initEthosTimeline();
+  initGroupHistoryTimeline();
   initGoogleReviewLinkNote();
   initGalleryFilters();
   initLightbox();
@@ -660,6 +661,31 @@ function initGoogleReviewLinkNote() {
     const isHidden = note.hidden;
     note.hidden = !isHidden;
     btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+  });
+}
+
+/**
+ * 8E. About Page Visual Group History Timeline Highlight
+ */
+function initGroupHistoryTimeline() {
+  const timeline = document.getElementById('groupHistoryTimeline');
+  if (!timeline) return;
+
+  const cards = Array.from(timeline.querySelectorAll('.group-milestone-card'));
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      cards.forEach(c => c.classList.remove('is-active'));
+      card.classList.add('is-active');
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cards.forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+      }
+    });
   });
 }
 
